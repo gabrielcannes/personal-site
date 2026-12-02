@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gabriel Cannes · AEO, SEO, sites e IA para pequenos negócios</title>
+<meta name="description" content="Faço pequenos e médios negócios aparecerem no Google e nas respostas de IA. AEO e SEO, criação de sites e atendimento com IA no WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Seu negócio na resposta">
+<meta property="og:description" content="AEO e SEO, sites e IA para pequenos e médios negócios.">
+<meta name="theme-color" content="#060606">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23060606'/><rect x='8' y='8' width='16' height='16' fill='%23D4FF3F'/></svg>">
+<link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Gabriel Cannes","jobTitle":"Desenvolvedor de software","sameAs":["https://www.linkedin.com/in/gabriel-coelho-cannes-406a84140"],"knowsAbout":["AEO","SEO","Criação de sites","Inteligência artificial","Chatbots","Automação"]}
+</script>
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+<style>
+@font-face{font-family:'Archivo';src:url(fonts/archivo-latin-standard-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url(fonts/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{
+  --sc-canvas:#060606;--sc-surface:#101010;--sc-ink:#F2F2EC;--sc-ink-soft:#A8A8A0;
+  --sc-accent:#D4FF3F;--sc-accent-ink:#0A0A0A;
+  --sc-font-display:'Archivo',system-ui,sans-serif;--sc-font-text:'Archivo',system-ui,sans-serif;
+  --mono:'Geist Mono',ui-monospace,monospace;--line:rgba(242,242,236,.18);--hud:68px;--tabs:52px;
+}
+html{scroll-padding-top:var(--hud)}
+a:focus-visible,button:focus-visible,input:focus-visible{border-radius:0}
+#swarm{position:fixed;left:0;top:0;z-index:0;max-width:none;pointer-events:none}
+main{position:relative;z-index:1}
+.skip{position:fixed;left:1rem;top:-4rem;z-index:90;background:var(--sc-accent);color:#0A0A0A;padding:.7rem 1rem}
+.skip:focus{top:1rem}
+.disp{margin:0;font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.98;letter-spacing:-.012em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.6rem;background:var(--sc-accent);color:var(--sc-accent-ink);border:0;border-radius:0;font-weight:750;font-stretch:112%;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .16s,transform .12s}
+.btn:hover{background:#fff}
+.btn:active{transform:translateY(1px)}
+.btn--sm{min-height:42px;padding:0 1rem;font-size:.9rem}
+.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.src{margin:0;font-size:.76rem;line-height:1.6;color:var(--sc-ink-soft)}
+.src a{color:inherit;display:inline-block;padding-block:.2rem}
+
+/* ---------- barra de cima, com o contador ---------- */
+.hud{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;align-items:center;gap:1.6rem;height:var(--hud);padding:0 var(--sc-gutter);background:var(--sc-canvas);border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:center;gap:.65rem;margin-right:auto;font-weight:800;font-stretch:112%;text-decoration:none;white-space:nowrap;min-height:44px}
+.mark i{width:13px;height:13px;background:var(--sc-accent)}
+.live{display:flex;gap:1.1rem;margin:0;font:400 .72rem/1.4 var(--mono);color:var(--sc-ink-soft);white-space:nowrap}
+.live b{display:inline-block;min-width:8.5ch;text-align:right;font-weight:600;color:var(--sc-ink);font-variant-numeric:tabular-nums}
+.live .volt b{min-width:7ch;color:var(--sc-accent)}
+html:not(.js) .live{display:none}
+.links{display:flex;gap:.4rem}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;font-size:.9rem;text-decoration:none}
+.links a:hover{color:var(--sc-accent)}
+
+/* ---------- 1. abertura ---------- */
+.hero{min-height:100vh;min-height:100svh;overflow:hidden}
+.hero__person{position:absolute;right:3vw;bottom:0;height:min(calc(100svh - var(--hud) - 8px),64vw);aspect-ratio:1254/1034}
+.hero__person img{width:100%;height:100%;max-width:none}
+.scanline{position:absolute;left:-4%;right:-4%;top:0;height:2px;background:var(--sc-accent);opacity:0}
+.hero__scrim{position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(to top,rgba(6,6,6,.94) 0%,rgba(6,6,6,.78) 45%,rgba(6,6,6,0) 100%)}
+.hero__copy{position:absolute;left:var(--sc-gutter);bottom:clamp(1.5rem,6vh,4rem)}
+.hero h1{font-size:clamp(2.2rem,min(6.6vw,11.5vh),7.4rem)}
+.hero__row{display:flex;align-items:center;gap:2rem;margin-top:1.5rem}
+.hero__lede{margin:0;max-width:40ch;font-size:clamp(1rem,1.25vw,1.15rem);line-height:1.5}
+
+/* ---------- 2. a frase ---------- */
+.why{padding-block:clamp(2rem,6vh,4rem) clamp(7rem,22vh,15rem)}
+.creds{display:flex;flex-wrap:wrap;column-gap:2rem;margin:0 0 clamp(6rem,18vh,12rem);padding:0;list-style:none;border-block:1px solid var(--line)}
+.creds li{flex:1 1 15rem;padding:1.1rem 0;font:400 .8rem/1.4 var(--mono)}
+.why h2{font-size:clamp(2.1rem,6.2vw,6.2rem);max-width:15ch;line-height:1.08}
+.why h2 span{transition:opacity .25s}
+.motion .why h2 span{opacity:.14}
+.motion .why h2 span.on{opacity:1}
+.why h2 .hl{padding:0 .12em;background:var(--sc-accent);color:var(--sc-accent-ink);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.why p{margin:2.5rem 0 0;max-width:48ch;font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.6;color:var(--sc-ink-soft)}
+
+/* ---------- 3. os dados, um por tela ---------- */
+.data{position:relative}
+.tabs{position:sticky;top:var(--hud);z-index:50;display:flex;height:var(--tabs);padding:0 var(--sc-gutter);background:var(--sc-canvas);border-block:1px solid var(--line)}
+.tabs a{display:flex;align-items:center;justify-content:center;min-width:10rem;border-right:1px solid var(--line);font-weight:800;font-stretch:118%;font-size:.85rem;text-transform:uppercase;text-decoration:none;color:var(--sc-ink-soft)}
+.tabs a:first-child{border-left:1px solid var(--line)}
+.tabs a:hover{color:var(--sc-ink)}
+.tabs a:focus-visible{outline-offset:-4px}
+.tabs a[aria-current]{background:var(--sc-ink);color:#0A0A0A}
+.tabs a[aria-current][href="#chatgpt"]{background:var(--sc-accent)}
+.intro{padding-block:clamp(4rem,13vh,8rem)}
+.intro h2{font-size:clamp(2.2rem,6vw,6rem);max-width:15ch}
+.intro p{margin:1.5rem 0 0;max-width:44ch;font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.55;color:var(--sc-ink-soft)}
+.datum,.traffic{scroll-margin-top:var(--tabs)}
+.datum{display:flex;align-items:center;min-height:calc(100vh - var(--hud) - var(--tabs));min-height:calc(100svh - var(--hud) - var(--tabs));padding-block:2rem;border-top:1px solid var(--line)}
+.datum__in{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,55fr);grid-template-rows:1fr auto;grid-template-areas:"text grid" "foot grid";column-gap:5%;width:100%}
+.datum__text{grid-area:text;align-self:center}
+.datum__who{margin:0 0 1rem;font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(1.3rem,2.4vw,2.2rem)}
+.datum__big{margin:0;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(3.4rem,min(9.8vw,20vh),11rem);line-height:.92;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.datum p.datum__txt{margin:1.25rem 0 0;max-width:24ch;font-size:clamp(1.15rem,1.9vw,1.7rem);line-height:1.35;text-wrap:balance}
+.datum--volt .datum__who,.datum--volt .datum__big{color:var(--sc-accent)}
+.datum__grid{grid-area:grid;width:100%;height:calc(100vh - var(--hud) - var(--tabs) - 4rem);height:calc(100svh - var(--hud) - var(--tabs) - 4rem);min-height:20rem;max-height:46rem}
+.datum__foot{grid-area:foot}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:0 0 .6rem;font:600 .8rem/1.4 var(--mono)}
+.legend span{display:flex;align-items:center;gap:.5rem}
+.legend i{width:12px;height:12px;background:var(--sc-ink)}
+.datum--volt .legend i{background:var(--sc-accent)}
+.legend .off{color:var(--sc-ink-soft)}
+.legend .off i{background:#353532}
+
+/* ChatGPT: a fila de gente que passa da Lua */
+.datum--moon .datum__in{grid-template-rows:1fr auto auto 1fr auto;grid-template-areas:". space" "text space" "marks space" ". space" "foot space"}
+.datum--moon .datum__text{align-self:end}
+.datum--moon p.datum__txt{max-width:32ch}
+.datum p.datum__punch{margin:1.1rem 0 0;max-width:19ch;font-weight:850;font-stretch:112%;font-size:clamp(1.45rem,min(2.6vw,4.4vh),2.9rem);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.marks{grid-area:marks;list-style:none;margin:1.4rem 0 0;padding:0;max-width:34rem}
+.marks li{position:relative;padding:.55rem 0 .55rem 1.6rem;border-top:1px solid var(--line);line-height:1.35}
+.marks li::before{content:"";position:absolute;left:0;top:calc(.55rem + .3em);width:10px;height:10px;background:var(--sc-accent)}
+.marks b{margin-right:.35rem;font-weight:850;font-stretch:112%;text-transform:uppercase;font-size:.95rem}
+.marks span{font-size:.95rem;color:var(--sc-ink-soft)}
+.motion .marks li:not(.on) b{color:var(--sc-ink-soft)}
+.motion .marks li:not(.on)::before{background:#353532}
+.space{grid-area:space;position:relative;height:calc(100vh - var(--hud) - var(--tabs) - 4rem);height:calc(100svh - var(--hud) - var(--tabs) - 4rem);min-height:20rem;max-height:46rem;font:600 .76rem/1.35 var(--mono)}
+.space canvas{position:absolute;inset:0;width:100%;height:100%}
+.space>:not(canvas){position:absolute;left:0;top:0;white-space:nowrap}
+.space__km{font-family:var(--sc-font-display);font-weight:900;font-stretch:125%;font-size:clamp(1.5rem,2.7vw,2.8rem);line-height:1;text-transform:uppercase;text-align:right;color:var(--sc-accent);font-variant-numeric:tabular-nums}
+.space__km small{font-size:1em}
+.space__china,.space__earth{color:var(--sc-ink-soft)}
+.space__china{opacity:0;transition:opacity .25s}
+.space__china.on{opacity:1}
+.space__moon{padding:.1rem .3rem}
+.space__moon.on{background:var(--sc-accent);color:#0A0A0A}
+.legend__note{margin:0 0 .9rem;max-width:44ch;font-size:.88rem;line-height:1.5;color:var(--sc-ink-soft)}
+.punch{padding-block:clamp(7rem,22vh,14rem);border-top:1px solid var(--line)}
+.punch i{display:block;width:26px;height:26px;margin-bottom:2rem;background:var(--sc-accent)}
+.punch h2{font-size:clamp(2.2rem,6vw,6rem);max-width:16ch}
+.punch p{margin:1.5rem 0 0;font-size:clamp(1.15rem,1.9vw,1.7rem)}
+
+/* ---------- 4. o tráfego ---------- */
+.traffic{padding-block:clamp(4rem,10vh,7rem) clamp(6rem,16vh,10rem);border-top:1px solid var(--line)}
+.traffic h2{font-size:clamp(2.6rem,7.6vw,7.6rem)}
+.traffic__sub{margin:1.25rem 0 0;max-width:46ch;font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--sc-ink-soft)}
+.lane{margin-top:clamp(3rem,8vh,5rem);padding-top:1.5rem;border-top:1px solid var(--line)}
+.lane__name{margin:0;font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(1rem,1.8vw,1.5rem)}
+.lane__count{display:block;margin-top:.5rem;font-weight:900;font-stretch:118%;font-size:clamp(3rem,10vw,10rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.lane__flow{height:clamp(56px,10vh,96px);margin-block:1rem}
+.motion .lane__flow{border-left:2px solid var(--line);border-right:2px solid var(--line)}
+html:not(.motion) .lane__flow{display:none}
+html:not(.js) .lane__count{display:none}
+.lane__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.25rem 3rem}
+.lane__rate{display:flex;gap:clamp(1.5rem,3vw,3rem);margin:0;padding-bottom:.4rem}
+.lane__rate span{font:400 .78rem/1.5 var(--mono);color:var(--sc-ink-soft);white-space:nowrap}
+.lane__rate b{display:block;font:900 clamp(1.7rem,3.2vw,3.1rem)/1.05 var(--sc-font-display);font-stretch:118%;text-transform:uppercase;color:var(--sc-ink)}
+.lane--volt .lane__name,.lane--volt .lane__count,.lane--volt .lane__rate b{color:var(--sc-accent)}
+.traffic .src{margin-top:2.5rem;max-width:70ch}
+.miss{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem clamp(2rem,5vw,5rem);align-items:end;margin-top:clamp(3rem,8vh,5rem);padding:clamp(1.5rem,3.5vw,3.25rem);background:var(--sc-surface);border:2px solid var(--sc-accent)}
+.miss__live{margin:0 0 1.4rem;font:600 .85rem/1.5 var(--mono);color:var(--sc-ink-soft)}
+.miss__live b{color:var(--sc-ink);font-variant-numeric:tabular-nums}
+.miss__live b.volt{color:var(--sc-accent)}
+html:not(.js) .miss__live{display:none}
+.miss h3{max-width:15ch;font-size:clamp(2rem,4.8vw,4.8rem)}
+.miss__txt{margin:1.4rem 0 0;max-width:54ch;font-size:clamp(1.05rem,1.45vw,1.28rem);line-height:1.55}
+.miss .end__cta{margin-top:0}
+.miss .hint{max-width:26ch}
+@media (max-width:1180px){.miss{grid-template-columns:minmax(0,1fr)}.miss .hint{max-width:none}}
+
+/* ---------- 5. serviços ---------- */
+.serv{position:relative;background:var(--sc-accent);color:var(--sc-accent-ink);padding-block:clamp(5rem,13vh,9rem)}
+.serv :focus-visible{outline-color:#0A0A0A}
+.serv ::selection{background:#0A0A0A;color:var(--sc-accent)}
+.serv h2{font-size:clamp(2.2rem,5.6vw,5.6rem);max-width:17ch}
+.serv__lead{margin:1.5rem 0 clamp(3rem,8vh,5rem);max-width:46ch;font-size:clamp(1.1rem,1.5vw,1.3rem);font-weight:550}
+.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.5rem 4rem;padding-block:clamp(2.5rem,7vh,4.5rem);border-top:3px solid #0A0A0A}
+.row h3{margin:0;font-size:clamp(1.9rem,4.4vw,4.4rem)}
+.row__what{margin:0 0 1.25rem;font-size:clamp(1.15rem,1.7vw,1.45rem);font-weight:700;line-height:1.35}
+.row ul{margin:0;padding:0;list-style:none}
+.row li{display:flex;gap:.85rem;padding:.8rem 0;border-top:1px solid rgba(10,10,10,.35);line-height:1.45;font-weight:500}
+.row li::before{content:"";flex:none;width:9px;height:9px;margin-top:.42em;background:#0A0A0A}
+
+/* ---------- 6. como funciona e quem faz ---------- */
+.how{padding-block:clamp(6rem,16vh,11rem) 0}
+.how h2,.about h2{font-size:clamp(2rem,5vw,5rem);max-width:16ch}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem;margin:clamp(3rem,8vh,5rem) 0 0;padding:2rem 0 0;list-style:none;border-top:1px solid var(--line);counter-reset:s}
+.steps::before{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;background:var(--sc-accent);transform-origin:0 50%;transform:scaleX(clamp(0,calc((var(--sc-p,1) - .22)*3.2),1))}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:block;font-weight:900;font-stretch:125%;font-size:3.4rem;line-height:1;color:var(--sc-accent)}
+.steps h3{margin:1.25rem 0 .6rem;font-size:1.35rem;font-weight:800;font-stretch:112%}
+.steps p{margin:0;max-width:34ch;line-height:1.6;color:var(--sc-ink-soft)}
+.public{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;margin-top:3.5rem;padding-block:1.5rem;border-block:1px solid var(--line)}
+.public p{margin:0;max-width:52ch;line-height:1.5}
+.public a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--sc-accent)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem 5rem;padding-block:clamp(7rem,18vh,12rem)}
+.about__lead{margin:2rem 0 0;font-size:clamp(1.15rem,1.8vw,1.55rem);line-height:1.5}
+.about__text p:not(.about__lead){margin:1.25rem 0 0;max-width:48ch;line-height:1.65;color:var(--sc-ink-soft)}
+.spec{align-self:end;margin:0;padding:0;list-style:none}
+.spec li{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;padding:1.35rem 0;border-top:1px solid var(--line)}
+.spec li:last-child{border-bottom:1px solid var(--line)}
+.spec b{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(1.5rem,2.9vw,2.9rem);line-height:1}
+.spec span{font:400 .8rem/1.4 var(--mono);color:var(--sc-ink-soft)}
+
+/* ---------- 7. o ponto ---------- */
+.end{display:flex;flex-direction:column;justify-content:center;min-height:100vh;min-height:100svh;padding:var(--hud) var(--sc-gutter) 4.5rem}
+.one{width:26px;height:26px;margin-bottom:clamp(1rem,4vh,2.5rem);background:var(--sc-accent)}
+.motion .one{animation:blip 1.9s ease-in-out infinite}
+@keyframes blip{50%{transform:scale(1.14)}}
+.end h2{font-size:clamp(2rem,min(5.4vw,9vh),5.6rem);max-width:17ch}
+.end__live{margin:1.5rem 0 0;max-width:54ch;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.5;color:var(--sc-ink-soft)}
+.end__live b{color:var(--sc-ink);font-variant-numeric:tabular-nums}
+html:not(.js) .end__live{display:none}
+.end__cta{margin-top:clamp(1.5rem,4vh,2.5rem);display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}
+.btn--lg{min-height:64px;padding:0 2.2rem;font-size:1.15rem}
+.hint{margin:0;font-size:.85rem;color:var(--sc-ink-soft)}
+.foot{position:absolute;left:var(--sc-gutter);right:var(--sc-gutter);bottom:0;display:flex;justify-content:space-between;gap:1rem;min-height:3.5rem;align-items:center;border-top:1px solid var(--line);font-size:.8rem;color:var(--sc-ink-soft)}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ---------- telas médias e pequenas ---------- */
+@media (max-width:1340px){.links{display:none}}
+@media (max-width:1100px){.live .since{display:none}}
+@media (max-width:980px){.live .tail{display:none}}
+@media (max-width:860px){
+  :root{--hud:60px;--ticker:36px;--tabs:46px}
+  .hud{gap:.75rem}
+  .mark{font-size:.92rem}
+  .btn--sm{padding:0 .75rem;font-size:.8rem}
+  /* o contador desce pra uma faixa no rodapé; a barra de cima fica limpa */
+  .hud .live{position:fixed;left:0;right:0;bottom:0;justify-content:center;gap:.9rem;height:calc(var(--ticker) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);align-items:center;background:var(--sc-canvas);border-top:1px solid var(--line);font-size:.66rem}
+  .live .since{display:none}
+  .live b{min-width:0}
+  .live .tail{display:none}
+  .hero__person{right:auto;left:50%;translate:-50% 0;bottom:auto;top:calc(var(--hud) + 2px);height:min(106vw,50svh)}
+  .hero__scrim{height:56%}
+  .hero__copy{right:var(--sc-gutter);bottom:calc(var(--ticker) + 1.25rem)}
+  .hero h1{font-size:clamp(2rem,9.6vw,4.6rem);font-stretch:110%}
+  .hero__row{display:block;margin-top:1rem}
+  .hero__lede{margin-bottom:1.1rem;font-size:.98rem}
+  .why h2{font-stretch:110%}
+  .creds{margin-bottom:5rem;padding-block:.5rem}
+  .creds li{flex-basis:100%;padding:.4rem 0}
+  .lane__count{font-size:clamp(3rem,13.6vw,7rem)}
+  .tabs{padding:0}
+  .tabs a{flex:1;min-width:0;font-size:.74rem}
+  .tabs a:first-child{border-left:0}
+  .tabs a:last-child{border-right:0}
+  .datum{display:block;min-height:calc(100svh - var(--hud) - var(--tabs) - var(--ticker));padding-block:1.25rem 1.25rem}
+  .datum__in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"text" "grid" "foot";row-gap:1rem}
+  .datum__who{margin-bottom:.4rem}
+  .datum__big{font-size:clamp(3rem,min(21vw,11.5svh),7rem)}
+  .datum p.datum__txt{margin-top:.6rem;max-width:32ch;font-size:1.05rem}
+  .datum__grid{height:38svh;min-height:14rem}
+  .datum--moon .datum__in{grid-template-columns:minmax(0,50fr) minmax(0,50fr);grid-template-rows:auto auto auto;grid-template-areas:"text text" "marks space" "foot foot";column-gap:.75rem;row-gap:.8rem}
+  .datum--moon .datum__text{align-self:auto}
+  .datum p.datum__punch{margin-top:.55rem;max-width:22ch;font-size:1.3rem}
+  .marks{align-self:center;margin:0}
+  .marks li{padding:.5rem 0 .5rem 1.1rem}
+  .marks li::before{top:calc(.5rem + .35em);width:7px;height:7px}
+  .marks b{display:block;margin:0;font-size:.82rem}
+  .marks span{display:block;font-size:.8rem}
+  .space{height:38svh;min-height:15rem;font-size:.62rem}
+  .space__km{font-size:.86rem;line-height:1.05}
+  .space__km small{display:block}
+  .space__china{max-width:11ch;white-space:normal!important;text-align:right;line-height:1.25}
+  .space__moon{padding:.05rem .2rem}
+  .datum--moon .legend__note{font-size:.76rem}
+  .legend__note{margin-bottom:.5rem;font-size:.82rem}
+  .datum .src{font-size:.7rem;line-height:1.5}
+  .intro h2,.punch h2,.traffic h2,.serv h2,.how h2,.about h2,.row h3,.end h2,.miss h3{font-stretch:108%}
+  .miss{grid-template-columns:minmax(0,1fr);padding:1.25rem}
+  .miss h3{font-size:1.9rem;max-width:12ch}
+  .miss__live{margin-bottom:1rem;font-size:.78rem}
+  .miss__txt{margin-top:1rem;font-size:1rem}
+  .row{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:2.25rem}
+  .about{grid-template-columns:1fr}
+  .end{justify-content:center;padding-top:calc(var(--hud) + 1.25rem);padding-bottom:calc(var(--ticker) + 3.75rem)}
+  .end__cta{align-items:stretch}
+  .btn--lg{min-height:58px;padding:0 1rem;font-size:1rem;text-align:center}
+  .foot{bottom:var(--ticker)}
+  .foot span{display:none}
+  .foot{justify-content:flex-end}
+  body{padding-bottom:0}
+}
+@media (max-width:420px){.mark{font-size:.84rem}.mark i{width:11px;height:11px}.live .volt .site{display:none}}
+@media (max-width:860px) and (max-height:700px){
+  .hero__lede{font-size:.88rem}
+  .datum{padding-block:.8rem .6rem}
+  .datum__in{row-gap:.6rem}
+  .datum__big{font-size:3.2rem}
+  .datum__who{font-size:1.05rem;margin-bottom:.2rem}
+  .datum p.datum__txt{margin-top:.4rem;font-size:.94rem}
+  .datum__grid{height:30svh;min-height:10rem}
+  .datum--moon .datum__in{row-gap:.5rem}
+  .datum p.datum__punch{margin-top:.35rem;max-width:26ch;font-size:1.06rem}
+  .marks li{padding-block:.3rem}
+  .marks li::before{top:calc(.3rem + .35em)}
+  .marks b{font-size:.74rem}
+  .marks span{font-size:.72rem;line-height:1.3}
+  .space{height:34svh;min-height:12rem}
+  .datum--moon .legend__note{font-size:.68rem;line-height:1.4;margin-bottom:.2rem}
+  .legend{margin-bottom:.35rem;font-size:.72rem}
+  .legend__note{font-size:.74rem;margin-bottom:.3rem}
+  .datum .src{font-size:.64rem}
+  .datum .src a{padding-block:.05rem}
+  .end h2{font-size:1.65rem}
+  .end__live{margin-top:.75rem;font-size:.92rem}
+  .one{margin-bottom:.75rem;width:20px;height:20px}
+  .end__cta{margin-top:1rem;gap:.6rem}
+}
+
+/* notebook com tela baixa: aperta o texto pra caber numa tela só */
+@media (min-width:861px) and (max-height:780px){
+  .datum--moon{padding-block:1rem}
+  .datum--moon .datum__who{margin-bottom:.3rem;font-size:1.4rem}
+  .datum--moon .datum__big{font-size:min(9.8vw,15vh)}
+  .datum.datum--moon p.datum__txt{margin-top:.5rem;font-size:1.1rem}
+  .datum.datum--moon p.datum__punch{margin-top:.5rem;max-width:28ch;font-size:1.35rem}
+  .datum--moon .marks{margin-top:.8rem}
+  .datum--moon .marks li{padding-block:.32rem}
+  .datum--moon .marks li::before{top:calc(.32rem + .3em)}
+  .datum--moon .legend__note{margin-bottom:.3rem;font-size:.78rem;line-height:1.4}
+  .datum--moon .space{height:calc(100svh - var(--hud) - var(--tabs) - 2rem)}
+}
+
+/* ---------- sem movimento ou sem JavaScript: tudo parado e empilhado ---------- */
+html:not(.motion) .hero,html:not(.motion) .end{position:relative}
+html:not(.js) .only-js,html:not(.motion) .only-motion{display:none}
+html:not(.motion) #swarm,html:not(.motion) .scanline{display:none}
+html:not(.motion) .steps::before{transform:none}
+html:not(.js) .datum__grid{display:none}
+html:not(.js) .datum__in{grid-template-areas:"text" "foot";grid-template-columns:minmax(0,1fr)}
+html:not(.js) .datum--moon .datum__in{grid-template-areas:"text" "marks" "foot";grid-template-rows:auto;grid-template-columns:minmax(0,1fr);row-gap:1rem}
+</style>
+<noscript><style>[data-sc-cue],[data-sc-in]{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#numeros">Pular para o conteúdo</a>
+<canvas id="swarm" aria-hidden="true"></canvas>
+
+<header class="hud">
+  <a class="mark" href="#inicio"><i aria-hidden="true"></i>Gabriel Cannes</a>
+  <p class="live">
+    <span class="since">Desde que você chegou:</span>
+    <span><b data-live="g">0</b> <span class="tail">visitas no </span>google.com</span>
+    <span class="volt"><b data-live="c">0</b> <span class="site">no </span>chatgpt.com</span>
+  </p>
+  <nav class="links" aria-label="Seções"><a href="#numeros">Números</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a></nav>
+  <a class="btn btn--sm" href="https://wa.me/5551998491213?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20diagn%C3%B3stico%20da%20minha%20marca." target="_blank" rel="noopener" aria-label="Pedir diagnóstico no WhatsApp">Pedir diagnóstico</a>
+</header>
+
+<main>
+
+<section id="inicio" data-sc-act="pin" data-sc-span="1.9">
+  <div data-sc-stage class="hero">
+    <div class="hero__person" id="person">
+      <picture>
+        <source media="(max-width:860px)" srcset="assets/gabriel-m.webp">
+        <img id="photo" src="assets/gabriel.webp" width="1254" height="1034" alt="Gabriel Cannes, de óculos e casaco preto, sorrindo" fetchpriority="high">
+      </picture>
+      <i class="scanline" id="scanline" aria-hidden="true"></i>
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__copy">
+      <h1 class="disp">Seu negócio<br>na resposta.</h1>
+      <div class="hero__row">
+        <p class="hero__lede">Eu faço seu negócio, sua marca ou seu produto aparecer no Google e nas respostas de IA. Também crio sites e atendimento com IA no WhatsApp.</p>
+        <a class="btn" href="https://wa.me/5551998491213?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20diagn%C3%B3stico%20da%20minha%20marca." target="_blank" rel="noopener">Pedir diagnóstico no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="porque" class="why">
+  <div class="sc-wrap">
+    <ul class="creds"><li>Experiência em HP e Dell</li><li>Consultoria no Banrisul</li><li>Pós em AI Engineering</li></ul>
+    <h2 class="disp" id="words"><span>Muita</span> <span>gente</span> <span>já</span> <span>pergunta</span> <span class="hl">pra IA</span> <span>antes</span> <span>de</span> <span>escolher.</span></h2>
+    <p data-sc-in>A pessoa pergunta, recebe a resposta na hora e muitas vezes nem clica em nenhum resultado. Se o seu negócio não aparece ali, ela pode nem ficar sabendo que ele existe.</p>
+  </div>
+</section>
+
+<div class="data">
+<nav class="tabs" aria-label="Dados">
+  <a href="#google">Google</a>
+  <a href="#chatgpt">ChatGPT</a>
+  <a href="#trafego">Visitas</a>
+</nav>
+
+<section id="numeros" class="intro">
+  <div class="sc-wrap">
+    <h2 class="disp">Onde seu cliente procura.</h2>
+    <p>O planeta tem 8,3 bilhões de pessoas. Veja quantas passam pelo Google e pelo ChatGPT.</p>
+  </div>
+</section>
+
+<section id="google" class="datum">
+  <div class="sc-wrap datum__in">
+    <div class="datum__text">
+      <h3 class="datum__who">Google</h3>
+      <p class="datum__big">4 bi+</p>
+      <p class="datum__txt">de pessoas usam o buscador. É quase metade da humanidade.</p>
+    </div>
+    <canvas class="datum__grid" data-grid="google" aria-hidden="true"></canvas>
+    <div class="datum__foot">
+      <p class="legend only-js"><span><i aria-hidden="true"></i>usam o Google</span><span class="off"><i aria-hidden="true"></i>resto do planeta</span></p>
+      <p class="legend__note only-js">Cada quadradinho são 10 milhões de pessoas. A grade inteira, 8,3 bilhões.</p>
+      <p class="src">Fontes: <a href="https://backlinko.com/bing-users" target="_blank" rel="noopener">estimativa citada pela Backlinko</a> (o Google não divulga o total) e <a href="https://statisticstimes.com/demographics/world-population.php" target="_blank" rel="noopener">projeção da ONU para 2026</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="chatgpt" class="datum datum--volt datum--moon">
+  <div class="sc-wrap datum__in">
+    <div class="datum__text">
+      <h3 class="datum__who">ChatGPT</h3>
+      <p class="datum__big">1,2 bi</p>
+      <p class="datum__txt">de pessoas usam toda semana.</p>
+      <p class="datum__punch">Em fila, ombro a ombro, essa gente toda passaria da Lua.</p>
+    </div>
+    <ul class="marks" aria-label="Quanto mede essa fila">
+      <li data-km="17600"><b>27 vezes</b> <span>a distância de São Paulo a Pequim</span></li>
+      <li data-km="40075"><b>Quase 12</b> <span>voltas na Terra</span></li>
+      <li data-km="384400"><b>Uma ida à Lua</b> <span>e ainda sobram 96 mil km</span></li>
+    </ul>
+    <div class="space only-js" aria-hidden="true">
+      <canvas></canvas>
+      <b class="space__km"><span>480 mil</span> <small>km</small></b>
+      <span class="space__china">A China é logo ali</span>
+      <span class="space__moon">Lua<br>384 mil km</span>
+      <span class="space__earth">Terra</span>
+    </div>
+    <div class="datum__foot">
+      <p class="legend__note">A conta: 1,2 bilhão de pessoas, 40 cm cada, dá 480 mil km de fila.<span class="only-js"> Distâncias em escala, com Terra e Lua aumentadas.</span></p>
+      <p class="src">Fontes: <a href="https://openai.com/index/introducing-businesses-chatgpt/" target="_blank" rel="noopener">OpenAI, novembro de 2026</a> e <a href="https://science.nasa.gov/moon/facts/" target="_blank" rel="noopener">NASA</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="trafego" class="traffic">
+  <div class="sc-wrap">
+    <h2 class="disp">O movimento não para.</h2>
+    <p class="traffic__sub only-js">Quantas visitas o Google e o ChatGPT receberam desde que você abriu esta página.</p>
+    <div class="lane">
+      <h3 class="lane__name">Google</h3>
+      <div class="lane__head">
+        <span class="lane__count" data-live="g">0</span>
+        <p class="lane__rate"><span><b>33 mil</b> visitas por segundo</span><span><b>88,4 bi</b> visitas por mês</span></p>
+      </div>
+      <div class="lane__flow" id="laneG" aria-hidden="true"></div>
+    </div>
+    <div class="lane lane--volt">
+      <h3 class="lane__name">ChatGPT</h3>
+      <div class="lane__head">
+        <span class="lane__count" data-live="c">0</span>
+        <p class="lane__rate"><span><b>2,3 mil</b> visitas por segundo</span><span><b>6 bi</b> visitas por mês</span></p>
+      </div>
+      <div class="lane__flow" id="laneC" aria-hidden="true"></div>
+    </div>
+    <p class="src"><span class="only-motion">Cada quadradinho da faixa são mil visitas. </span>Contas feitas sobre a média de outubro de 2026 da <a href="https://www.similarweb.com/blog/research/market-research/most-visited-websites/" target="_blank" rel="noopener">Similarweb</a>, só pelo navegador, sem os aplicativos.</p>
+    <aside class="miss" data-sc-in aria-labelledby="missH">
+      <div class="miss__body">
+        <p class="miss__live only-js"><b data-live="g">0</b> visitas no Google e <b class="volt" data-live="c">0</b> no ChatGPT desde que você chegou.</p>
+        <h3 class="disp" id="missH">Quem não acha você, fecha com outro.</h3>
+        <p class="miss__txt">Enquanto o contador sobe, tem gente procurando o que você vende e escolhendo quem aparece primeiro. Se não é você, é o seu concorrente. Eu descubro em que ponto seu negócio fica de fora do Google e das IAs, e conserto.</p>
+      </div>
+      <div class="end__cta">
+        <a class="btn btn--lg" href="https://wa.me/5551998491213?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20diagn%C3%B3stico%20da%20minha%20marca." target="_blank" rel="noopener">Quero parar de perder cliente</a>
+        <p class="hint">Vai direto pro WhatsApp. A mensagem já vai escrita.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</div>
+
+<section class="punch">
+  <div class="sc-wrap">
+    <i aria-hidden="true"></i>
+    <h2 class="disp">Seu próximo cliente tá aí no meio.</h2>
+    <p>A questão é se ele vai achar você.</p>
+  </div>
+</section>
+
+<section id="servicos" class="serv">
+  <div class="sc-wrap">
+    <h2 class="disp">O que eu faço pelo seu negócio.</h2>
+    <p class="serv__lead">O mais importante é seu cliente encontrar você. Site e IA entram quando fizerem sentido pra você.</p>
+    <div data-sc-act="flow">
+      <article class="row" data-sc-reveal="left" data-sc-reveal-at="0.02 0.24">
+        <h3 class="disp">Aparecer no Google e nas IAs</h3>
+        <div>
+          <p class="row__what">AEO e SEO, trabalhados juntos.</p>
+          <ul><li>Vejo o que o Google e as IAs mostram hoje sobre o seu negócio</li><li>Ajusto o conteúdo e a parte técnica pra sua marca ficar mais fácil de achar</li><li>Depois a gente compara como era e como ficou</li></ul>
+        </div>
+      </article>
+    </div>
+    <div data-sc-act="flow">
+      <article class="row" data-sc-reveal="left" data-sc-reveal-at="0.02 0.24">
+        <h3 class="disp">Sites</h3>
+        <div>
+          <p class="row__what">Pra quem ainda não tem site ou quer trocar o que já tem.</p>
+          <ul><li>Rápido e bom de usar no celular</li><li>Escrito para pessoas e buscadores entenderem</li></ul>
+        </div>
+      </article>
+    </div>
+    <div data-sc-act="flow">
+      <article class="row" data-sc-reveal="left" data-sc-reveal-at="0.02 0.24">
+        <h3 class="disp">Agente de IA no WhatsApp</h3>
+        <div>
+          <p class="row__what">Atende seu cliente mesmo fora do horário.</p>
+          <ul><li>Responde dúvidas e marca horários direto na conversa</li><li>Automação das tarefas que se repetem todo dia</li><li>Ajuda pra descobrir onde mais a IA vale a pena</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="como" class="how" data-sc-act="flow">
+  <div class="sc-wrap">
+    <h2 class="disp" data-sc-in>Três passos, com antes e depois.</h2>
+    <ol class="steps">
+      <li><h3>Diagnóstico</h3><p>Faço no Google e nas IAs as perguntas que seu cliente faria e mostro onde o negócio aparece e onde não.</p></li>
+      <li><h3>Ajustes</h3><p>Corrijo o que estiver atrapalhando, do conteúdo à parte técnica. Como sou dev, não entrego só um relatório: eu implemento.</p></li>
+      <li><h3>Medição</h3><p>Repito as mesmas perguntas e comparamos o que mudou.</p></li>
+    </ol>
+    <div class="public" data-sc-in>
+      <p>No LinkedIn, publico uma série de testes com as mesmas 15 perguntas em diferentes IAs.</p>
+      <a href="https://www.linkedin.com/in/gabriel-coelho-cannes-406a84140" target="_blank" rel="noopener">Acompanhar no LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="sc-wrap about">
+    <div class="about__text" data-sc-in>
+      <h2 class="disp">Quem faz.</h2>
+      <p class="about__lead">Sou o Gabriel, desenvolvedor de software sênior, com mais de 5 anos de experiência e pós-graduação em AI Engineering.</p>
+      <p>Trabalhei em multinacionais como HP e Dell e atuei como consultor no Banrisul.</p>
+      <p>Hoje uso essa bagagem para ajudar negócios a aparecer no Google e nas respostas de IA.</p>
+    </div>
+    <ul class="spec" data-sc-in>
+      <li><b>HP</b><span>multinacional</span></li>
+      <li><b>Dell</b><span>multinacional</span></li>
+      <li><b>Banrisul</b><span>consultoria</span></li>
+      <li><b>AI Engineering</b><span>pós-graduação</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="diagnostico" data-sc-act="pin" data-sc-span="1.3">
+  <div data-sc-stage class="end" id="endStage">
+    <div class="one" id="one" aria-hidden="true"></div>
+    <h2 class="disp">Entre bilhões de perguntas, seu negócio aparece?</h2>
+    <p class="end__live">Desde que você abriu esta página, o Google recebeu cerca de <b data-live="g">0</b> visitas. Quantas podiam ter sido suas?</p>
+    <div class="end__cta">
+      <a class="btn btn--lg" href="https://wa.me/5551998491213?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20diagn%C3%B3stico%20da%20minha%20marca." target="_blank" rel="noopener">Pedir diagnóstico no WhatsApp</a>
+      <p class="hint">É só mandar. A mensagem já vai escrita.</p>
+    </div>
+    <footer class="foot">
+      <span>Gabriel Cannes · AEO, SEO, sites e IA</span>
+      <a href="https://www.linkedin.com/in/gabriel-coelho-cannes-406a84140" target="_blank" rel="noopener">LinkedIn</a>
+    </footer>
+  </div>
+</section>
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>
+(function(){
+  var DOTS = {"c":128,"r":106,"d":["","","","...............................................................54446466","............................................................64420101011156","..........................................................5221120110111102334","........................................................50011100011110220111139",".......................................................3014311000210100001201136","......................................................405ed3442120000000000000007",".....................................................309fea9767365003553227c820028","....................................................507fdb9aa9a99835bb987adfff5003","....................................................12fcaaaabaaa99acdddeecbccef5006","...................................................40cfbaa999aaaabbcccdcccbbbbee1026","...................................................03fe9aa99999aaabbbbbbbbababbf7014","..................................................609fd999888898999a98aaabaaaaade1025","..................................................50cfc987777788899aa99989aaaaabf5014",".................................................721efa87778888999a9999899999a9bf6114",".................................................813ffa86789aaaa9aaaaaa9998999abe6024",".................................................707fea88abbbbbbbabbbcccbaa9999bd4023",".................................................90bfea9bcccaaaaaaaabccddcba99abd40236",".................................................62efeacfda9a9a98989aaabcccbaa9ad6024",".................................................54fffea54227aa9889999bddddedba9d7012",".................................................95eb94100000169999989755759bceaba213",".................................................5148301233310167a985100000138eeed123","................................................103f8299aaa9a53358654124322012369e204",".................................................17c3ac632211631433049988ab9621730123",".................................................54b870020001013dda184112458aa63c0044","................................................b56e206742221121afb16003001338b5a6224","...............................................7188e555667730232cff3420210220188ca01","................................................3aaf967654446728cce5351266787337cb04df","................................................779e97898899773dadd71965445556579b2ba2a","................................................82dba6687876848cbdbb39789778899a9c6bc07","................................................62faa679778a54dbcbbe55a6899aaac9ad7ab07","................................................64ff9587788507d7aaad729968898ba8bd2bc0","................................................76fe723233323db588b984455898999abc1387","................................................a7fd76788752dcb87997c744334488aabb705","................................................85fb77787443953a6946d8456667789bc940c","................................................46fa6787336734688853856458999aabd626c","................................................66f67785478842568766579726999a9ab5ab",".................................................7f56a7566662113423369ab6379aa99b59c",".................................................ae54b3322230014401447a9c6678a9ac5ba",".................................................7d8462013585487564122647a68599ab07",".................................................4f85521547876679ac8879303584a9ba","..................................................a6431312112111323458a740264cac6","..................................................5c745478cb73543443102111235bab2",".................................................00cc68889bb976877989aaa8624aac82","...............................................00104d86ba8777899abcbbbabb559b9920","..............................................0020005a5e96764543786999aba6897a50000","............................................20020001515d737786204478a989c99987000010","...........................................400210000e1179676753446a89857c8892140000100","..........................................5001200000eb02a88775455775689998a61b900000000",".........................................60002000000df6052487787788889b766607f7000000000","........................................600010000000dec103336787688996743006be60000000000","........................................100200000000adb9110054677978434100ab9d500000000001",".......................................30020000000007b9a502441667777201018b79d4000000000000","......................................400300000000015787a700178586521102ab889c40000000001001","....................................231012000000000156777a8301022010026a98889b300000000001002","...................................213002000000000024667779b943233389a8898889a2000000000000001",".................................42040020000000000034566778889867a9a977888899910000000000000011","...........................5303211031012000000000003556777777876767778877888870000000000000000100",".........................5a400011024002000000000000254677666777787798877788776000000000000000001011",".......................06a10000111400300000000000002445567666676899888688788740000000000000000011000008",".....................42041000000112030000000000000025455667656669a9788787887620000000000000000002000000573","...................35402000001010302100000000000000165456777666567788888678750000000000000000200120000002711",".................555300000001010221400000000000000033755677766665678877777773000000000000000000002200000001111","................853100000000111031520000000000000003226767876678888887778785310000000000001700000021000000001211","...............82000000000001202320000000000000000002215878866789998777788522000000000000041000000110000000000113","..............61000000000010200400100000000000000002310159a977668987778a942320000000000003100000000100000000000002",".............500000000000001103201500000000000000003212602aea98777889aa73212300000000000220000000000000000000000000",".............10000110000012201500030000000000000000712221015699aabaa752113022000000000002000000000001000000000000000",".............1000111000011300500001300000000000000141342242111244431024326322000000000010000000000001100000000000000","............20010111100013014100000210000000000000043211420121110011325311431000000000100000000000000100000000000001","............000201210001220311110000200000000000000122224313313223222223101620000000000000000000000000000000000000001","...........4001122000001313002110000020000000000002213422454232202310542221110000000000000000000000000000000000000001","...........10002200000024100221000000020000000000025301341151231173043353122000000000000000000000000000000000000000001","..........600012000000142002100000000011000000000002621122322114553232641324400000000000000000000000000000000000000001","..........400011000001330001132100000000000000000014432332444333432334222231300000000000000000000000000000000000000000","..........1000100000024000035100000000000000000000223322252341212303432473351000000000000000000000000000000000000000003",".........80000000000231000440000100000000000000000414223233231345243343424333000000000000000000001000000000000000000002",".........50000010000210114300002000000000000000000342442344232343525123542314000000000000000000000000000000000000000001","........4300000200031321210000010000000000000000003325222352436332225103442520000000000000000000000000000000000000000001","........4200000200242100000000000002000000000000005433042240123024345316251330000000042000000000000000000000000000000001","........2200001100110000000000000003000000000000001552634214261150222332132140000000220000000000000000000110000000000000","........02100011000000000000000010010000000000000033433233242232335146322432200000000000000000000000000000010000000000002",".......801100011000000000000000010000000000000000052334433514225333143134254300000000000000000000000000000000000000000002",".......401100010000000000000000010000000000000000035524436532534642341247142210000000000000000000000000000000000000000001","......62001000100000000000000000100000000000000002231343521534313462076014342100000000000000000000000000000000000000000001","......43001000100000000000000000000000000000000001537313315235134044053345215000000000000000000000000000000000000000000002","......22000000100000000000000000000000000000000000554263014226352342234171433200000000000000000000000000000000000000000000",".....3020000002000000100000000000100000000000000033533631704424153414514541321000000000000000000000000000000000000000000001",".....1130000001000000100000000000100000000000000006363343533726232154533224040000000000000000000000000000000000000000000001",".....0130000001000000100000000000100000000000000037221331132421432433442344322000000000000000000000000000000000000000000000",".....0030000001000000000000000000000000000000000035531632613434355441543360213000000000000000000000000000000000000000000000","....200300000000000010000000000000000000000000000333614464433554353632121232310000000000000000000000000000000000000000000000","....300300000000000010000000000000000000000000000534423531431433313331324333110000000000000000000000000000000000000000000000","....200210000000000020000000000000000000000000000635635044444134433225233435230000000000000000000000000000000000000000000000","....100120000000000010000000000000000000000000000443546642111143573415553033120000000000000000000000000000000000000000000000","....0000200000000000100000000000000000000000000002332255156224133134534144323200000000000000000000000000000000000000000000000","....0000200000100000100000000000000000000000000004244153445655313341133535215100000000000000000000000000000000000000000000000","....0000110000100001100000000000000000000000000002554535442161402662125243321200000000000000000000000000000000000000000000000","","","","","",""]};
+  var root = document.documentElement;
+  var reduce = !root.classList.contains('motion');
+  /* sem movimento: nada fica preso na tela e todo texto já nasce visível */
+  if (reduce){
+    [].forEach.call(document.querySelectorAll('[data-sc-act="pin"]'), function(el){ el.setAttribute('data-sc-act','flow'); el.removeAttribute('data-sc-span'); });
+    [].forEach.call(document.querySelectorAll('[data-sc-cue],[data-sc-in]'), function(el){ el.removeAttribute('data-sc-cue'); el.removeAttribute('data-sc-in'); });
+  }
+  ScrollCraft.mount(document.body);
+
+  var $ = function(s){ return document.querySelector(s); };
+  var clamp = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var smooth = function(a, b, v){ var t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+  /* ---- contador: média mensal de outubro de 2026 dividida pelos segundos do mês ---- */
+  var RATE = { g: 88.44e9 / (31 * 86400), c: 6.048e9 / (31 * 86400) };
+  var liveEls = [].slice.call(document.querySelectorAll('[data-live]'));
+  function tick(){
+    var s = performance.now() / 1000;
+    liveEls.forEach(function(el){ el.textContent = Math.floor(s * RATE[el.getAttribute('data-live')]).toLocaleString('pt-BR'); });
+  }
+  tick(); setInterval(tick, reduce ? 1000 : 90);
+
+  var VOLT = '#D4FF3F', INK = '#F2F2EC', DIM = '#353532';
+  /* ---- Google: 830 quadrados, cada um são 10 milhões de pessoas ---- */
+  var TOTAL = 830;
+  var grids = [].map.call(document.querySelectorAll('[data-grid]'), function(el){
+    return { el: el, lit: 400, color: INK, done: '4 bi+',
+             num: el.parentNode.querySelector('.datum__big'), p: reduce || !window.IntersectionObserver ? 1 : 0 };
+  });
+  function paint(g){
+    var w = g.el.clientWidth, h = g.el.clientHeight, c = g.el.getContext('2d');
+    var n = g.lit * g.p;
+    var label = g.p >= 1 ? g.done : (Math.round(n) / 100).toFixed(1).replace('.', ',') + ' bi';
+    if (g.num.textContent !== label) g.num.textContent = label;
+    if (!c || !w || !h) return;
+    var d = Math.min(devicePixelRatio || 1, 2), W = Math.round(w * d), H = Math.round(h * d);
+    if (g.el.width !== W || g.el.height !== H){ g.el.width = W; g.el.height = H; }
+    c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h);
+    var cols = Math.max(10, Math.round(Math.sqrt(TOTAL * w / h))), rows = Math.ceil(TOTAL / cols);
+    var cell = Math.min(w / cols, h / rows), ox = (w - cols * cell) / 2, oy = (h - rows * cell) / 2;
+    for (var i = 0; i < TOTAL; i++){
+      var on = i < n, side = cell * 0.68;
+      if (on && g.p < 1) side *= 1 + 0.5 * Math.max(0, 1 - (n - i) / (g.lit * 0.12));
+      c.fillStyle = on ? g.color : DIM;
+      c.fillRect(ox + (i % cols) * cell + (cell - side) / 2, oy + Math.floor(i / cols) * cell + (cell - side) / 2, side, side);
+    }
+  }
+  /* acende uma vez, no tempo, e fica pronto: dá pra ir e voltar sem esperar de novo */
+  function play(g){
+    var start = null;
+    requestAnimationFrame(function step(now){
+      if (start === null) start = now;
+      var k = clamp((now - start) / 1400);
+      g.p = k * k * (3 - 2 * k); paint(g);
+      if (k < 1) requestAnimationFrame(step);
+    });
+  }
+  grids.forEach(paint);
+  addEventListener('resize', function(){ grids.forEach(paint); });
+  if (!reduce && window.IntersectionObserver){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        grids.forEach(function(g){ if (g.el === en.target) play(g); });
+      });
+    }, { threshold: 0.45 });
+    grids.forEach(function(g){ io.observe(g.el); });
+  }
+
+  /* ---- ChatGPT: todo mundo em fila, 40 cm por pessoa, passa da Lua ---- */
+  var PESSOAS = 1.2e9, METROS = 0.40, FILA_KM = PESSOAS * METROS / 1000, LUA_KM = 384400, CHINA_KM = 17600;
+  (function(){
+    var box = $('#chatgpt .space'); if (!box) return;
+    var cv2 = box.querySelector('canvas'), c = cv2.getContext('2d');
+    var num = $('#chatgpt .datum__big'), kmEl = box.querySelector('.space__km'), kmNum = kmEl.querySelector('span');
+    var china = box.querySelector('.space__china'), moon = box.querySelector('.space__moon'), earth = box.querySelector('.space__earth');
+    var items = [].slice.call(document.querySelectorAll('.marks li'));
+    var p = reduce || !window.IntersectionObserver ? 1 : 0;
+    var frac = function(v){ return v - Math.floor(v); };
+
+    /* bolinha feita de quadrados, com luz vinda de cima à esquerda */
+    function ball(cx, cy, R, cell, shade){
+      c.fillStyle = '#060606'; c.beginPath(); c.arc(cx, cy, R + 3, 0, 7); c.fill();
+      for (var gy = -R; gy < R; gy += cell) for (var gx = -R; gx < R; gx += cell){
+        var nx = (gx + cell / 2) / R, ny = (gy + cell / 2) / R, d = nx * nx + ny * ny;
+        if (d > 1) continue;
+        var lit = clamp(-0.45 * nx - 0.5 * ny + 0.74 * Math.sqrt(1 - d)) * shade(nx, ny);
+        var side = cell * (0.35 + 0.5 * lit);
+        c.fillStyle = 'rgba(242,242,236,' + (0.16 + 0.74 * lit).toFixed(2) + ')';
+        c.fillRect(cx + gx + (cell - side) / 2, cy + gy + (cell - side) / 2, side, side);
+      }
+    }
+    function land(x, y){ return Math.sin(x * 4.6 + 1.1) * Math.sin(y * 3.9 - 0.6) + 0.6 * Math.sin((x - y) * 6.3 + 2) > 0.22 ? 1.15 : 0.4; }
+    function craters(x, y){
+      var hit = [[-0.32,-0.14,0.3],[0.28,0.36,0.24],[0.3,-0.4,0.2]].some(function(k){ return Math.hypot(x - k[0], y - k[1]) < k[2]; });
+      return hit ? 0.5 : 1.25;
+    }
+
+    function paint(){
+      var km = FILA_KM * p;
+      var label = p >= 1 ? '1,2 bi' : (PESSOAS / 1e9 * p).toFixed(1).replace('.', ',') + ' bi';
+      if (num.textContent !== label) num.textContent = label;
+      kmNum.textContent = Math.round(km / 1000) + ' mil';
+      items.forEach(function(li){ li.classList.toggle('on', km >= +li.getAttribute('data-km')); });
+      moon.classList.toggle('on', km >= LUA_KM);
+
+      var w = box.clientWidth, h = box.clientHeight;
+      if (!c || !w || !h) return;
+      var d = Math.min(devicePixelRatio || 1, 2), W = Math.round(w * d), H = Math.round(h * d);
+      if (cv2.width !== W || cv2.height !== H){ cv2.width = W; cv2.height = H; }
+      c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h);
+
+      var narrow = w < 300;
+      var R = Math.round(Math.min(w * (narrow ? 0.2 : 0.18), h * 0.11));
+      var r = Math.max(13, Math.round(R * 0.55));
+      var s = narrow ? 6 : 11, step = s * 1.45;
+      var x0 = Math.round(w * (narrow ? 0.54 : 0.5));
+      var y0 = h - 2 * R - 2, top = narrow ? 20 : 30, L = y0 - top;   /* y0: chão da fila */
+      var yOf = function(k){ return y0 - L * k / FILA_KM; };
+      var tip = yOf(km), yMoon = yOf(LUA_KM), xMoon = x0 + r + (narrow ? 11 : 34);
+
+      for (var i = 0; i < 70; i++){
+        c.fillStyle = 'rgba(242,242,236,' + (i % 3 ? 0.14 : 0.3) + ')';
+        c.fillRect(frac(Math.sin(i * 12.9898) * 43758.5453) * w, frac(Math.sin(i * 78.233 + 3) * 24634.6345) * h, 2, 2);
+      }
+      c.strokeStyle = 'rgba(242,242,236,.3)'; c.lineWidth = 1; c.setLineDash([4, 6]);
+      c.beginPath(); c.moveTo(0, Math.round(yMoon) + 0.5); c.lineTo(w, Math.round(yMoon) + 0.5); c.stroke(); c.setLineDash([]);
+
+      ball(x0, h - R - 1, R, Math.max(4, R / 9), land);
+      ball(xMoon, yMoon, r, Math.max(3, r / 6), craters);
+
+      /* a fila: um quadrado atrás do outro */
+      c.fillStyle = VOLT;
+      for (var y = y0; y - s >= tip; y -= step) c.fillRect(x0 - s / 2, y - s, s, s);
+      if (km > 0){ var head = s * 1.8; c.fillRect(x0 - head / 2, tip - head / 2, head, head); }
+
+      /* risco onde a China acabaria */
+      if (km >= CHINA_KM){ c.fillStyle = '#F2F2EC'; c.fillRect(x0 - s / 2 - (narrow ? 5 : 12), Math.round(yOf(CHINA_KM)), s + (narrow ? 10 : 24), 1); }
+
+      /* um pulso quadrado quando passa pela Lua */
+      var passed = (p - LUA_KM / FILA_KM) / 0.14;
+      if (passed > 0 && passed < 1){
+        var q = r * (1.2 + 1.8 * passed);
+        c.strokeStyle = 'rgba(212,255,63,' + (1 - passed).toFixed(2) + ')'; c.lineWidth = 2;
+        c.strokeRect(xMoon - q, yMoon - q, q * 2, q * 2);
+      }
+
+      /* rótulos */
+      var gap = (narrow ? 6 : 18), edge = x0 - s / 2 - gap;
+      var place = function(el, left, y){ el.style.transform = 'translate(' + Math.round(left) + 'px,' + Math.round(y) + 'px)'; };
+      var kh = kmEl.offsetHeight, ch = china.offsetHeight, yC = yOf(CHINA_KM);
+      place(kmEl, edge - kmEl.offsetWidth, Math.max(0, Math.min(tip - kh / 2, y0 - kh)));
+      place(china, edge - china.offsetWidth, yC - ch / 2);
+      china.classList.toggle('on', tip < yC - (kh + ch) / 2 - 4);
+      place(earth, x0 + R + (narrow ? 6 : 14), h - R - earth.offsetHeight / 2);
+      place(moon, narrow ? Math.min(x0 + s / 2 + 5, w - moon.offsetWidth) : xMoon + r + 12,
+            narrow ? yMoon + r + 5 : yMoon - moon.offsetHeight / 2);
+    }
+    function play(){
+      var start = null;
+      requestAnimationFrame(function step(now){
+        if (start === null) start = now;
+        var k = clamp((now - start) / 4200);
+        p = k * k * (3 - 2 * k); paint();
+        if (k < 1) requestAnimationFrame(step);
+      });
+    }
+    paint();
+    addEventListener('resize', paint);
+    if (document.fonts) document.fonts.ready.then(paint);
+    if (!reduce && window.IntersectionObserver){
+      var seen = new IntersectionObserver(function(entries){
+        var en = entries[entries.length - 1];
+        if (!(en.intersectionRatio >= 0.85 || en.intersectionRect.height >= innerHeight * 0.6)) return;
+        seen.disconnect(); play();
+      }, { threshold: [0.3, 0.5, 0.7, 0.85, 1] });
+      seen.observe(box);
+    }
+  })();
+
+  /* ---- menu dos dados: marca onde a pessoa está ---- */
+  var tabs = [].slice.call(document.querySelectorAll('.tabs a'));
+  function mark(){
+    var cur = null;
+    tabs.forEach(function(a){ if (document.querySelector(a.getAttribute('href')).getBoundingClientRect().top <= innerHeight * 0.5) cur = a; });
+    tabs.forEach(function(a){ if (a === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', mark, { passive: true }); mark();
+
+  /* sem movimento, o resto da animação não roda */
+  if (reduce) return;
+
+  /* ---- a frase acende palavra por palavra ---- */
+  var words = $('#words'), spans = [].slice.call(words.querySelectorAll('span'));
+  function light(){
+    var r = words.getBoundingClientRect();
+    var n = Math.round(clamp((innerHeight * 0.9 - r.top) / (innerHeight * 0.5)) * spans.length);
+    spans.forEach(function(s, i){ s.classList.toggle('on', i < n); });
+  }
+  addEventListener('scroll', light, { passive: true }); light();
+
+  /* ---- assinatura: o mesmo enxame é o rosto, a poeira, o planeta e o ponto ---- */
+  var cv = $('#swarm'), x = cv.getContext('2d');
+  if (!x){ root.classList.remove('motion'); return; }
+  var photo = $('#photo'), scanline = $('#scanline');
+  var sec = { hero: $('#inicio'), nums: $('#numeros'), traffic: $('#trafego'), serv: $('#servicos'), end: $('#diagnostico') };
+  var lanes = [{ el: $('#laneG'), rate: RATE.g / 1000, color: INK }, { el: $('#laneC'), rate: RATE.c / 1000, color: VOLT }];
+
+  var W = 0, H = 0, dirty = true;
+  function size(){
+    var d = Math.min(devicePixelRatio || 1, innerWidth > 860 ? 1.75 : 1.5);
+    dirty = true;
+    W = root.clientWidth; H = innerHeight;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    x.setTransform(d, 0, 0, d, 0, 0);
+  }
+  size(); addEventListener('resize', function(){ size(); lastShown = -1; });
+
+  /* amostras do retrato */
+  function solid(X, Y){
+    if (X < 0 || Y < 0 || X >= DOTS.c) return false;
+    if (Y >= DOTS.r) return true;
+    var ch = DOTS.d[Y].charAt(X); return ch !== '' && ch !== '.';
+  }
+  var list = [], gx, gy;
+  for (gy = 0; gy < DOTS.r; gy++) for (gx = 0; gx < DOTS.c; gx++){
+    var ch = DOTS.d[gy].charAt(gx); if (ch === '' || ch === '.') continue;
+    var edge = !(solid(gx-1,gy) && solid(gx+1,gy) && solid(gx,gy-1) && solid(gx-2,gy) && solid(gx+2,gy));
+    list.push([(gx + .5) / DOTS.c, (gy + .5) / DOTS.r, parseInt(ch, 16) / 15, edge]);
+  }
+  var N = list.length;
+  var F = function(){ return new Float32Array(N); };
+  var U = F(), V = F(), B = F(), PX = F(), PY = F(), S = F(), L = F(), RX = F(), RY = F();
+  var EDGE = new Uint8Array(N), COL = new Uint8Array(N);
+  var seed = 7; function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  for (var i = 0; i < N; i++){
+    U[i] = list[i][0]; V[i] = list[i][1]; B[i] = list[i][2]; EDGE[i] = list[i][3] ? 1 : 0;
+    RX[i] = rnd(); RY[i] = rnd(); L[i] = 0.07 + rnd() * 0.09;
+    PX[i] = rnd() * W; PY[i] = rnd() * H; S[i] = 0;
+  }
+
+  /* paleta: 0 a 7 cinzas do rosto, 8 limão, 9 claro, 10 apagado, 11 cinza do planeta */
+  var PAL = [];
+  for (var g = 0; g < 8; g++){ var v = Math.round(62 + 188 * g / 7); PAL.push('rgb(' + v + ',' + v + ',' + Math.round(v * .98) + ')'); }
+  PAL.push(VOLT, INK, DIM, '#6a6a64');
+  var buckets = PAL.map(function(){ return []; });
+
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches, mx = -999, my = -999;
+  if (fine){
+    addEventListener('pointermove', function(e){ mx = e.clientX; my = e.clientY; }, { passive: true });
+    document.addEventListener('pointerleave', function(){ mx = my = -999; });
+  }
+
+  var drawnScene = '', streamOn = false, lastShown = -1, t0 = scrollY < 10 ? null : -1e9, last = 0, lastScene = '', anchorY = null, streamA = 0;
+
+  function progress(el){ var r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(r.height - innerHeight, 1)); }
+  function scene(){
+    if (sec.serv.getBoundingClientRect().top < H * 0.55) return 'off';
+    var tr = sec.traffic.getBoundingClientRect();
+    if (tr.top < H * 0.6 && tr.bottom > H * 0.45) return 'stream';
+    if (sec.nums.getBoundingClientRect().top < H * 0.6) return 'off';
+    return progress(sec.hero) < 0.74 ? 'face' : 'dust';
+  }
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    if (document.hidden) return;
+    if (t0 === null) t0 = now;
+    var dt = Math.min((now - last) / 1000 || 0.016, 0.05); last = now;
+    var sc = scene(), i, tx, ty, ts, col, dy = 0;
+
+    /* a foto: aparece por uma linha de varredura e volta a virar pontos na rolagem */
+    var hp = progress(sec.hero);
+    var intro = smooth(1.15, 2.3, (now - t0) / 1000);
+    var shown = intro * (1 - smooth(0.06, 0.5, hp));
+    if (shown !== lastShown){
+      lastShown = shown;
+      photo.style.clipPath = 'inset(0 0 ' + ((1 - shown) * 100).toFixed(2) + '% 0)';
+      scanline.style.opacity = shown > 0.004 && shown < 0.996 ? 1 : 0;
+      scanline.style.transform = 'translateY(' + (shown * photo.offsetHeight).toFixed(1) + 'px)';
+    }
+
+    var anchor = sc === 'face' ? photo : null;
+    var r = anchor ? anchor.getBoundingClientRect() : null;
+    if (r && sc === lastScene && anchorY !== null) dy = r.top - anchorY;
+    anchorY = r ? r.top : null;
+    lastScene = sc;
+
+    var lens = false, R = 96;
+    if (sc === 'face' && fine){
+      lens = mx > r.left && mx < r.right && my > r.top && my < r.bottom && hp < 0.4;
+      var mask = lens ? 'radial-gradient(circle at ' + (mx - r.left) + 'px ' + (my - r.top) + 'px, transparent 0 62px, #000 104px)' : '';
+      photo.style.webkitMaskImage = mask; photo.style.maskImage = mask;
+    }
+
+    for (i = 0; i < buckets.length; i++) buckets[i].length = 0;
+    var explode = smooth(0.46, 0.74, hp), face = sc === 'face' ? r.width / DOTS.c : 0, moving = false;
+
+    for (i = 0; i < N; i++){
+      var dust = i % 11 === 0 ? 2.2 : 0;
+      if (sc === 'face'){
+        tx = r.left + U[i] * r.width; ty = r.top + V[i] * r.height;
+        ts = face * (0.14 + 0.82 * Math.pow(B[i], 1.25));
+        if (EDGE[i]){ ts = Math.max(ts, face * 0.36); col = 8; } else col = Math.min(7, Math.round(B[i] * 7));
+        if (explode > 0){
+          tx += (RX[i] * W - tx) * explode; ty += (RY[i] * H - ty) * explode;
+          ts += (dust - ts) * explode;
+        }
+        if (lens){
+          var ddx = tx - mx, ddy = ty - my, d = Math.sqrt(ddx*ddx + ddy*ddy) || 1;
+          if (d < R){ tx += ddx / d * (R - d) * 0.09; ty += ddy / d * (R - d) * 0.09; }
+        }
+      } else if (sc === 'dust'){
+        tx = RX[i] * W; ty = ((RY[i] * H - now * 0.004 * (1 + RX[i])) % H + H) % H;
+        ts = dust; col = i % 99 === 0 ? 8 : 10;
+        if (Math.abs(ty - PY[i]) > H * 0.5) PY[i] = ty;
+      } else {
+        tx = PX[i]; ty = PY[i]; ts = 0; col = COL[i];
+      }
+      var kk = 1 - Math.pow(1 - L[i], dt * 60);
+      if (!moving && (Math.abs(tx - PX[i]) > 0.4 || Math.abs(ty - PY[i] - dy) > 0.4 || Math.abs(ts - S[i]) > 0.15 || COL[i] !== col)) moving = true;
+      PY[i] += dy;
+      PX[i] += (tx - PX[i]) * kk; PY[i] += (ty - PY[i]) * kk;
+      S[i] += (ts - S[i]) * kk;
+      COL[i] = col;
+      if (S[i] > 0.35) buckets[col].push(i);
+    }
+
+    streamA += ((sc === 'stream' ? 1 : 0) - streamA) * Math.min(1, dt * 6);
+    cv.setAttribute('data-scene', sc);
+    /* nada mudou: não redesenha (poupa bateria com a página parada) */
+    if (!moving && !dirty && !dy && streamA <= 0.02 && !streamOn && sc === drawnScene) return;
+    dirty = false; drawnScene = sc; streamOn = streamA > 0.02;   /* trocar de cena sempre redesenha, pra não sobrar quadro velho na tela */
+    x.clearRect(0, 0, W, H);
+    for (var b = 0; b < buckets.length; b++){
+      var list2 = buckets[b]; if (!list2.length) continue;
+      x.fillStyle = PAL[b];
+      for (var j = 0; j < list2.length; j++){ i = list2[j]; x.fillRect(PX[i] - S[i] / 2, PY[i] - S[i] / 2, S[i], S[i]); }
+    }
+
+    /* tráfego: cada quadrado é mil visitas, na proporção real entre os dois */
+    if (streamA > 0.02){
+      var t = now / 1000;
+      lanes.forEach(function(lane){
+        var lr = lane.el.getBoundingClientRect(); if (lr.bottom < 0 || lr.top > H) return;
+        var travel = 3.2, speed = lr.width / travel, sz = Math.max(5, Math.min(9, W / 170)) * streamA;
+        x.fillStyle = lane.color;
+        for (var q = Math.ceil((t - travel) * lane.rate); q <= t * lane.rate; q++){
+          var h = Math.abs(Math.sin(q * 12.9898) * 43758.5453) % 1;
+          x.fillRect(lr.left + (t - q / lane.rate) * speed - sz / 2, lr.top + h * (lr.height - sz), sz, sz);
+        }
+      });
+    }
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
