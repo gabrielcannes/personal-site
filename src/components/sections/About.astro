@@ -1,14 +1,32 @@
 ---
 /* 7. Quem faz. */
-import { spec } from '../../data/site';
+import { content } from '../../data/site';
+import { getLang } from '../../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const { spec } = content[lang];
+const copy = {
+  pt: {
+    title: 'Quem faz.',
+    lead: 'Sou o Gabriel, desenvolvedor de software sênior, com mais de 5 anos de experiência e pós-graduação em AI Engineering.',
+    p1: 'Trabalhei em multinacionais como HP e Dell e atuei como consultor no Banrisul.',
+    p2: 'Hoje uso essa bagagem para ajudar negócios a aparecer no Google e nas respostas de IA.',
+  },
+  en: {
+    title: 'Who does it.',
+    lead: 'I’m Gabriel, a senior software developer with more than 5 years of experience and a postgraduate degree in AI Engineering.',
+    p1: 'I’ve worked at multinationals like HP and Dell, and as a consultant for Banrisul, a Brazilian bank.',
+    p2: 'Today I use that background to help businesses show up on Google and in AI answers.',
+  },
+}[lang];
 ---
 <section id="sobre">
   <div class="sc-wrap about">
     <div class="about__text" data-sc-in>
-      <h2 class="disp">Quem faz.</h2>
-      <p class="about__lead">Sou o Gabriel, desenvolvedor de software sênior, com mais de 5 anos de experiência e pós-graduação em AI Engineering.</p>
-      <p>Trabalhei em multinacionais como HP e Dell e atuei como consultor no Banrisul.</p>
-      <p>Hoje uso essa bagagem para ajudar negócios a aparecer no Google e nas respostas de IA.</p>
+      <h2 class="disp">{copy.title}</h2>
+      <p class="about__lead">{copy.lead}</p>
+      <p>{copy.p1}</p>
+      <p>{copy.p2}</p>
     </div>
     <ul class="spec" data-sc-in>
       {spec.map((s) => <li><b>{s.name}</b><span>{s.kind}</span></li>)}

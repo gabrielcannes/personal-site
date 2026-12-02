@@ -1,24 +1,27 @@
 /* Google: grade de 830 quadrados, cada um são 10 milhões de pessoas.
    Acende uma vez quando aparece na tela, e o número grande conta junto.
    Depois fica pronta: dá pra ir e voltar sem esperar de novo. */
-import { clamp, INK, DIM } from './shared.js';
+import { clamp, fmtBi, INK, DIM } from './shared.js';
 
 const TOTAL = 830;
 
 export function initGoogleGrid(reduce) {
-  const grids = [...document.querySelectorAll('[data-grid]')].map((el) => ({
-    el,
-    lit: 400,          // quadrados acesos: 4 bilhões
-    color: INK,
-    done: '4 bi+',     // texto do número quando termina
-    num: el.parentNode.querySelector('.datum__big'),
-    p: reduce || !window.IntersectionObserver ? 1 : 0, // progresso 0..1
-  }));
+  const grids = [...document.querySelectorAll('[data-grid]')].map((el) => {
+    const num = el.parentNode.querySelector('.datum__big');
+    return {
+      el,
+      num,
+      lit: 400,               // quadrados acesos: 4 bilhões
+      color: INK,
+      done: num.textContent,  // texto final ("4 bi+" / "4B+"), já vem no HTML
+      p: reduce || !window.IntersectionObserver ? 1 : 0, // progresso 0..1
+    };
+  });
 
   function paint(g) {
     const w = g.el.clientWidth, h = g.el.clientHeight, c = g.el.getContext('2d');
     const n = g.lit * g.p;
-    const label = g.p >= 1 ? g.done : (Math.round(n) / 100).toFixed(1).replace('.', ',') + ' bi';
+    const label = g.p >= 1 ? g.done : fmtBi(Math.round(n) / 100);
     if (g.num.textContent !== label) g.num.textContent = label;
     if (!c || !w || !h) return;
     const d = Math.min(devicePixelRatio || 1, 2), W = Math.round(w * d), H = Math.round(h * d);

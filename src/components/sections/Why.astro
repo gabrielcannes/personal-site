@@ -1,9 +1,22 @@
 ---
 /* 2. A frase. As palavras do título acendem uma a uma conforme a rolagem
    (scripts/word-reveal.js, pelo id #words). */
-import { creds } from '../../data/site';
+import { content } from '../../data/site';
+import { getLang } from '../../i18n';
 
-const words = ['Muita', 'gente', 'já', 'pergunta', { text: 'pra IA', highlight: true }, 'antes', 'de', 'escolher.'];
+const lang = getLang(Astro.currentLocale);
+const { creds } = content[lang];
+const copy = {
+  pt: {
+    words: ['Muita', 'gente', 'já', 'pergunta', { text: 'pra IA', highlight: true }, 'antes', 'de', 'escolher.'],
+    text: 'A pessoa pergunta, recebe a resposta na hora e muitas vezes nem clica em nenhum resultado. Se o seu negócio não aparece ali, ela pode nem ficar sabendo que ele existe.',
+  },
+  en: {
+    words: ['Lots', 'of', 'people', 'already', { text: 'ask AI', highlight: true }, 'before', 'they', 'choose.'],
+    text: 'They ask, get the answer right away and often don’t click on any result. If your business doesn’t show up there, they may never know it exists.',
+  },
+}[lang];
+const words = copy.words;
 ---
 <section id="porque" class="why">
   <div class="sc-wrap">
@@ -16,7 +29,7 @@ const words = ['Muita', 'gente', 'já', 'pergunta', { text: 'pra IA', highlight:
         </Fragment>
       ))}
     </h2>
-    <p data-sc-in>A pessoa pergunta, recebe a resposta na hora e muitas vezes nem clica em nenhum resultado. Se o seu negócio não aparece ali, ela pode nem ficar sabendo que ele existe.</p>
+    <p data-sc-in>{copy.text}</p>
   </div>
 </section>
 

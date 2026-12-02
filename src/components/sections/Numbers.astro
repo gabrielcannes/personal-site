@@ -5,22 +5,36 @@
 import GoogleDatum from './GoogleDatum.astro';
 import ChatGptDatum from './ChatGptDatum.astro';
 import Traffic from './Traffic.astro';
+import { getLang } from '../../i18n';
+
+const copy = {
+  pt: {
+    visits: 'Visitas', data: 'Dados',
+    title: 'Onde seu cliente procura.',
+    text: 'O planeta tem 8,3 bilhões de pessoas. Veja quantas passam pelo Google e pelo ChatGPT.',
+  },
+  en: {
+    visits: 'Visits', data: 'Data',
+    title: 'Where your customers search.',
+    text: 'The planet has 8.3 billion people. See how many go through Google and ChatGPT.',
+  },
+}[getLang(Astro.currentLocale)];
 
 const tabs = [
   { href: '#google', label: 'Google' },
   { href: '#chatgpt', label: 'ChatGPT' },
-  { href: '#trafego', label: 'Visitas' },
+  { href: '#trafego', label: copy.visits },
 ];
 ---
 <div class="data">
-  <nav class="tabs" aria-label="Dados">
+  <nav class="tabs" aria-label={copy.data}>
     {tabs.map((t) => <a href={t.href}>{t.label}</a>)}
   </nav>
 
   <section id="numeros" class="intro">
     <div class="sc-wrap">
-      <h2 class="disp">Onde seu cliente procura.</h2>
-      <p>O planeta tem 8,3 bilhões de pessoas. Veja quantas passam pelo Google e pelo ChatGPT.</p>
+      <h2 class="disp">{copy.title}</h2>
+      <p>{copy.text}</p>
     </div>
   </section>
 

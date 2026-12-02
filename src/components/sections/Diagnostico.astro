@@ -2,16 +2,32 @@
 /* 8. O ponto final. Tela presa (pin) com a chamada pro WhatsApp e o rodapé.
    O quadrado amarelo (#one) é onde o enxame termina. */
 import CtaBlock from '../CtaBlock.astro';
-import { site, links } from '../../data/site';
+import { content } from '../../data/site';
+import { getLang } from '../../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const { footer, links } = content[lang];
+const copy = {
+  pt: {
+    title: 'Entre bilhões de perguntas, seu negócio aparece?',
+    before: 'Desde que você abriu esta página, o Google recebeu cerca de', after: 'visitas. Quantas podiam ter sido suas?',
+    cta: 'Pedir diagnóstico no WhatsApp', hint: 'É só mandar. A mensagem já vai escrita.',
+  },
+  en: {
+    title: 'Among billions of questions, does your business show up?',
+    before: 'Since you opened this page, Google has had about', after: 'visits. How many could have been yours?',
+    cta: 'Request an audit on WhatsApp', hint: 'Just hit send. The message is already written.',
+  },
+}[lang];
 ---
 <section id="diagnostico" data-sc-act="pin" data-sc-span="1.3">
   <div data-sc-stage class="end" id="endStage">
     <div class="one" id="one" aria-hidden="true"></div>
-    <h2 class="disp">Entre bilhões de perguntas, seu negócio aparece?</h2>
-    <p class="end__live">Desde que você abriu esta página, o Google recebeu cerca de <b data-live="g">0</b> visitas. Quantas podiam ter sido suas?</p>
-    <CtaBlock label="Pedir diagnóstico no WhatsApp" hint="É só mandar. A mensagem já vai escrita." />
+    <h2 class="disp">{copy.title}</h2>
+    <p class="end__live">{copy.before} <b data-live="g">0</b> {copy.after}</p>
+    <CtaBlock label={copy.cta} hint={copy.hint} />
     <footer class="foot">
-      <span>{site.footer}</span>
+      <span>{footer}</span>
       <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
     </footer>
   </div>

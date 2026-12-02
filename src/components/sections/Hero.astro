@@ -3,22 +3,38 @@
    A foto aparece por uma linha de varredura: tudo isso em scripts/swarm.js,
    que usa os ids #photo e #scanline. */
 import WhatsAppButton from '../WhatsAppButton.astro';
+import { getLang } from '../../i18n';
+
+const copy = {
+  pt: {
+    alt: 'Gabriel Cannes, de óculos e casaco preto, sorrindo',
+    title1: 'Seu negócio', title2: 'na resposta.',
+    lede: 'Eu faço seu negócio, sua marca ou seu produto aparecer no Google e nas respostas de IA. Também crio sites e atendimento com IA no WhatsApp.',
+    cta: 'Pedir diagnóstico no WhatsApp',
+  },
+  en: {
+    alt: 'Gabriel Cannes, wearing glasses and a black jacket, smiling',
+    title1: 'Your business', title2: 'in the answer.',
+    lede: 'I get your business, brand or product to show up on Google and in AI answers. I also build websites and AI customer service on WhatsApp.',
+    cta: 'Request an audit on WhatsApp',
+  },
+}[getLang(Astro.currentLocale)];
 ---
 <section id="inicio" data-sc-act="pin" data-sc-span="1.9">
   <div data-sc-stage class="hero">
     <div class="hero__person" id="person">
       <picture>
         <source media="(max-width:860px)" srcset="/assets/gabriel-m.webp">
-        <img id="photo" src="/assets/gabriel.webp" width="1254" height="1034" alt="Gabriel Cannes, de óculos e casaco preto, sorrindo" fetchpriority="high">
+        <img id="photo" src="/assets/gabriel.webp" width="1254" height="1034" alt={copy.alt} fetchpriority="high">
       </picture>
       <i class="scanline" id="scanline" aria-hidden="true"></i>
     </div>
     <div class="hero__scrim" aria-hidden="true"></div>
     <div class="hero__copy">
-      <h1 class="disp">Seu negócio<br>na resposta.</h1>
+      <h1 class="disp">{copy.title1}<br>{copy.title2}</h1>
       <div class="hero__row">
-        <p class="hero__lede">Eu faço seu negócio, sua marca ou seu produto aparecer no Google e nas respostas de IA. Também crio sites e atendimento com IA no WhatsApp.</p>
-        <WhatsAppButton>Pedir diagnóstico no WhatsApp</WhatsAppButton>
+        <p class="hero__lede">{copy.lede}</p>
+        <WhatsAppButton>{copy.cta}</WhatsAppButton>
       </div>
     </div>
   </div>

@@ -3,23 +3,45 @@
    O desenho (canvas + rótulos dentro de .space) e o acender dos marcos
    são feitos por scripts/moon-queue.js. */
 import Datum from './Datum.astro';
-import { queueMarks } from '../../data/site';
+import { content } from '../../data/site';
+import { getLang } from '../../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const { queueMarks } = content[lang];
+const copy = {
+  pt: {
+    big: '1,2 bi', text: 'de pessoas usam toda semana.',
+    punch: 'Em fila, ombro a ombro, essa gente toda passaria da Lua.',
+    marks: 'Quanto mede essa fila', km: '480 mil', china: 'A China é logo ali', moon: 'Lua', moonKm: '384 mil km', earth: 'Terra',
+    math: 'A conta: 1,2 bilhão de pessoas, 40 cm cada, dá 480 mil km de fila.',
+    scale: ' Distâncias em escala, com Terra e Lua aumentadas.',
+    sources: 'Fontes:', openai: 'OpenAI, novembro de 2026', and: 'e',
+  },
+  en: {
+    big: '1.2B', text: 'people use it every week.',
+    punch: 'Lined up shoulder to shoulder, they would reach past the Moon.',
+    marks: 'How long this line is', km: '480k', china: 'China is right there', moon: 'Moon', moonKm: '384k km', earth: 'Earth',
+    math: 'The math: 1.2 billion people, 40 cm each, makes a line 480,000 km long.',
+    scale: ' Distances to scale, with the Earth and Moon enlarged.',
+    sources: 'Sources:', openai: 'OpenAI, November 2026', and: 'and',
+  },
+}[lang];
 ---
-<Datum id="chatgpt" who="ChatGPT" big="1,2 bi" text="de pessoas usam toda semana." volt variant="datum--moon">
-  <p slot="text" class="datum__punch">Em fila, ombro a ombro, essa gente toda passaria da Lua.</p>
-  <ul class="marks" aria-label="Quanto mede essa fila">
+<Datum id="chatgpt" who="ChatGPT" big={copy.big} text={copy.text} volt variant="datum--moon">
+  <p slot="text" class="datum__punch">{copy.punch}</p>
+  <ul class="marks" aria-label={copy.marks}>
     {queueMarks.map((m) => <li data-km={m.km}><b>{m.title}</b> <span>{m.text}</span></li>)}
   </ul>
   <div class="space only-js" aria-hidden="true">
     <canvas></canvas>
-    <b class="space__km"><span>480 mil</span> <small>km</small></b>
-    <span class="space__china">A China é logo ali</span>
-    <span class="space__moon">Lua<br>384 mil km</span>
-    <span class="space__earth">Terra</span>
+    <b class="space__km"><span>{copy.km}</span> <small>km</small></b>
+    <span class="space__china">{copy.china}</span>
+    <span class="space__moon">{copy.moon}<br>{copy.moonKm}</span>
+    <span class="space__earth">{copy.earth}</span>
   </div>
   <Fragment slot="foot">
-    <p class="legend__note">A conta: 1,2 bilhão de pessoas, 40 cm cada, dá 480 mil km de fila.<span class="only-js"> Distâncias em escala, com Terra e Lua aumentadas.</span></p>
-    <p class="src">Fontes: <a href="https://openai.com/index/introducing-businesses-chatgpt/" target="_blank" rel="noopener">OpenAI, novembro de 2026</a> e <a href="https://science.nasa.gov/moon/facts/" target="_blank" rel="noopener">NASA</a>.</p>
+    <p class="legend__note">{copy.math}<span class="only-js">{copy.scale}</span></p>
+    <p class="src">{copy.sources} <a href="https://openai.com/index/introducing-businesses-chatgpt/" target="_blank" rel="noopener">{copy.openai}</a> {copy.and} <a href="https://science.nasa.gov/moon/facts/" target="_blank" rel="noopener">NASA</a>.</p>
   </Fragment>
 </Datum>
 

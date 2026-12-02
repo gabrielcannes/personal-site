@@ -14,6 +14,7 @@ import { initLiveCounter } from './live-counter.js';
 import { initGoogleGrid } from './google-grid.js';
 import { initMoonQueue } from './moon-queue.js';
 import { initDataTabs } from './data-tabs.js';
+import { initLangSwitch } from './lang-switch.js';
 import { initWordReveal } from './word-reveal.js';
 import { initSwarm } from './swarm.js';
 
@@ -26,6 +27,7 @@ initLiveCounter(reduce);   // contadores [data-live] no topo, no tráfego e no f
 initGoogleGrid(reduce);    // #google: grade de 4 bilhões de pessoas
 initMoonQueue(reduce);     // #chatgpt: fila que passa da Lua
 initDataTabs();            // menu Google / ChatGPT / Visitas
+initLangSwitch();          // link PT/EN do topo guarda a escolha
 
 if (!reduce) {
   initWordReveal();        // #porque: frase acende palavra por palavra

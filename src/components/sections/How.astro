@@ -1,17 +1,33 @@
 ---
 /* 6. Como funciona. A linha amarela sobre os passos cresce com a rolagem:
    o scrollcraft escreve --sc-p (0 a 1) no act e o CSS lê. */
-import { steps, links } from '../../data/site';
+import { content } from '../../data/site';
+import { getLang } from '../../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const { steps, links } = content[lang];
+const copy = {
+  pt: {
+    title: 'Três passos, com antes e depois.',
+    public: 'No LinkedIn, publico uma série de testes com as mesmas 15 perguntas em diferentes IAs.',
+    follow: 'Acompanhar no LinkedIn',
+  },
+  en: {
+    title: 'Three steps, with a before and after.',
+    public: 'On LinkedIn, I publish a series of tests asking different AIs the same 15 questions.',
+    follow: 'Follow on LinkedIn',
+  },
+}[lang];
 ---
 <section id="como" class="how" data-sc-act="flow">
   <div class="sc-wrap">
-    <h2 class="disp" data-sc-in>Três passos, com antes e depois.</h2>
+    <h2 class="disp" data-sc-in>{copy.title}</h2>
     <ol class="steps">
       {steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
     </ol>
     <div class="public" data-sc-in>
-      <p>No LinkedIn, publico uma série de testes com as mesmas 15 perguntas em diferentes IAs.</p>
-      <a href={links.linkedin} target="_blank" rel="noopener">Acompanhar no LinkedIn</a>
+      <p>{copy.public}</p>
+      <a href={links.linkedin} target="_blank" rel="noopener">{copy.follow}</a>
     </div>
   </div>
 </section>

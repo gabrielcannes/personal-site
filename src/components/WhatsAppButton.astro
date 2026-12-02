@@ -1,6 +1,7 @@
 ---
 /* Botão amarelo que abre o WhatsApp com a mensagem já escrita. */
-import { links } from '../data/site';
+import { content } from '../data/site';
+import { getLang } from '../i18n';
 
 interface Props {
   size?: 'sm' | 'md' | 'lg';
@@ -8,6 +9,7 @@ interface Props {
   ariaLabel?: string;
 }
 const { size = 'md', ariaLabel } = Astro.props;
+const { links } = content[getLang(Astro.currentLocale)];
 ---
 <a
   class:list={['btn', size !== 'md' && `btn--${size}`]}

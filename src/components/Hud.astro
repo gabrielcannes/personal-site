@@ -1,20 +1,31 @@
 ---
-/* Barra fixa do topo: marca, contador ao vivo, menu e botão.
-   Os números <b data-live> são atualizados por scripts/live-counter.js. */
+/* Barra fixa do topo: marca, contador ao vivo, menu, troca de idioma e botão.
+   Os números <b data-live> são atualizados por scripts/live-counter.js.
+   O link PT/EN [data-lang] guarda a escolha (scripts/lang-switch.js). */
 import WhatsAppButton from './WhatsAppButton.astro';
-import { site, nav } from '../data/site';
+import { site, content } from '../data/site';
+import { langMeta, getLang } from '../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const { nav } = content[lang];
+const other = lang === 'pt' ? 'en' : 'pt';
+const copy = {
+  pt: { since: 'Desde que você chegou:', visits: 'visitas no ', on: 'no ', sections: 'Seções', cta: 'Pedir diagnóstico', ctaLong: 'Pedir diagnóstico no WhatsApp', switchTo: 'Read in English' },
+  en: { since: 'Since you arrived:', visits: 'visits to ', on: 'to ', sections: 'Sections', cta: 'Request an audit', ctaLong: 'Request an audit on WhatsApp', switchTo: 'Ler em português' },
+}[lang];
 ---
 <header class="hud">
   <a class="mark" href="#inicio"><i aria-hidden="true"></i>{site.name}</a>
   <p class="live">
-    <span class="since">Desde que você chegou:</span>
-    <span><b data-live="g">0</b> <span class="tail">visitas no </span>google.com</span>
-    <span class="volt"><b data-live="c">0</b> <span class="site">no </span>chatgpt.com</span>
+    <span class="since">{copy.since}</span>
+    <span><b data-live="g">0</b> <span class="tail">{copy.visits}</span>google.com</span>
+    <span class="volt"><b data-live="c">0</b> <span class="site">{copy.on}</span>chatgpt.com</span>
   </p>
-  <nav class="links" aria-label="Seções">
+  <nav class="links" aria-label={copy.sections}>
     {nav.map((item) => <a href={item.href}>{item.label}</a>)}
   </nav>
-  <WhatsAppButton size="sm" ariaLabel="Pedir diagnóstico no WhatsApp">Pedir diagnóstico</WhatsAppButton>
+  <a class="lang" href={langMeta[other].path} hreflang={langMeta[other].html} lang={langMeta[other].html} data-lang={other} aria-label={copy.switchTo}>{langMeta[other].label}</a>
+  <WhatsAppButton size="sm" ariaLabel={copy.ctaLong}>{copy.cta}</WhatsAppButton>
 </header>
 
 <style is:global>
@@ -28,6 +39,8 @@ html:not(.js) .live{display:none}
 .links{display:flex;gap:.4rem}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;font-size:.9rem;text-decoration:none}
 .links a:hover{color:var(--sc-accent)}
+.lang{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font:600 .78rem/1 var(--mono);letter-spacing:.04em;text-decoration:none;color:var(--sc-ink-soft)}
+.lang:hover{color:var(--sc-accent)}
 
 @media (max-width:1340px){.links{display:none}}
 @media (max-width:1100px){.live .since{display:none}}
@@ -41,5 +54,6 @@ html:not(.js) .live{display:none}
   .live b{min-width:0}
   .live .tail{display:none}
 }
-@media (max-width:420px){.mark{font-size:.84rem}.mark i{width:11px;height:11px}.live .volt .site{display:none}}
+@media (max-width:420px){.hud{gap:.5rem}.mark{font-size:.84rem}.mark i{width:11px;height:11px}.lang{min-width:28px}.live .volt .site{display:none}}
+@media (max-width:340px){.hud{gap:.4rem}.mark{gap:.45rem;font-size:.8rem}.hud .btn--sm{padding:0 .55rem;font-size:.74rem}}
 </style>

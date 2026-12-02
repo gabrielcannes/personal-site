@@ -3,34 +3,63 @@
    faixas por onde passam quadradinhos de mil visitas (#laneG / #laneC,
    desenhadas no canvas do enxame em scripts/swarm.js). */
 import CtaBlock from '../CtaBlock.astro';
+import { getLang } from '../../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const copy = {
+  pt: {
+    rates: { g: ['33 mil', '88,4 bi'], c: ['2,3 mil', '6 bi'] },
+    title: 'O movimento não para.',
+    sub: 'Quantas visitas o Google e o ChatGPT receberam desde que você abriu esta página.',
+    perSecond: 'visitas por segundo', perMonth: 'visitas por mês',
+    square: 'Cada quadradinho da faixa são mil visitas. ',
+    srcBefore: 'Contas feitas sobre a média de outubro de 2026 da', srcAfter: ', só pelo navegador, sem os aplicativos.',
+    liveG: 'visitas no Google e', liveC: 'no ChatGPT desde que você chegou.',
+    missTitle: 'Quem não acha você, fecha com outro.',
+    missText: 'Enquanto o contador sobe, tem gente procurando o que você vende e escolhendo quem aparece primeiro. Se não é você, é o seu concorrente. Eu descubro em que ponto seu negócio fica de fora do Google e das IAs, e conserto.',
+    cta: 'Quero parar de perder cliente', hint: 'Vai direto pro WhatsApp. A mensagem já vai escrita.',
+  },
+  en: {
+    rates: { g: ['33k', '88.4B'], c: ['2.3k', '6B'] },
+    title: 'The traffic never stops.',
+    sub: 'How many visits Google and ChatGPT have had since you opened this page.',
+    perSecond: 'visits per second', perMonth: 'visits per month',
+    square: 'Each little square in the lane is a thousand visits. ',
+    srcBefore: 'Based on the October 2026 average from', srcAfter: ', browser only, not counting the apps.',
+    liveG: 'visits to Google and', liveC: 'to ChatGPT since you arrived.',
+    missTitle: 'If they can’t find you, they buy from someone else.',
+    missText: 'While the counter climbs, people are looking for what you sell and picking whoever shows up first. If it isn’t you, it’s your competitor. I find where your business gets left out of Google and AI, and I fix it.',
+    cta: 'I want to stop losing customers', hint: 'Goes straight to WhatsApp. The message is already written.',
+  },
+}[lang];
 
 const lanes = [
-  { name: 'Google', key: 'g', id: 'laneG', perSecond: '33 mil', perMonth: '88,4 bi', volt: false },
-  { name: 'ChatGPT', key: 'c', id: 'laneC', perSecond: '2,3 mil', perMonth: '6 bi', volt: true },
+  { name: 'Google', key: 'g', id: 'laneG', perSecond: copy.rates.g[0], perMonth: copy.rates.g[1], volt: false },
+  { name: 'ChatGPT', key: 'c', id: 'laneC', perSecond: copy.rates.c[0], perMonth: copy.rates.c[1], volt: true },
 ];
 ---
 <section id="trafego" class="traffic">
   <div class="sc-wrap">
-    <h2 class="disp">O movimento não para.</h2>
-    <p class="traffic__sub only-js">Quantas visitas o Google e o ChatGPT receberam desde que você abriu esta página.</p>
+    <h2 class="disp">{copy.title}</h2>
+    <p class="traffic__sub only-js">{copy.sub}</p>
     {lanes.map((l) => (
       <div class:list={['lane', l.volt && 'lane--volt']}>
         <h3 class="lane__name">{l.name}</h3>
         <div class="lane__head">
           <span class="lane__count" data-live={l.key}>0</span>
-          <p class="lane__rate"><span><b>{l.perSecond}</b> visitas por segundo</span><span><b>{l.perMonth}</b> visitas por mês</span></p>
+          <p class="lane__rate"><span><b>{l.perSecond}</b> {copy.perSecond}</span><span><b>{l.perMonth}</b> {copy.perMonth}</span></p>
         </div>
         <div class="lane__flow" id={l.id} aria-hidden="true"></div>
       </div>
     ))}
-    <p class="src"><span class="only-motion">Cada quadradinho da faixa são mil visitas. </span>Contas feitas sobre a média de outubro de 2026 da <a href="https://www.similarweb.com/blog/research/market-research/most-visited-websites/" target="_blank" rel="noopener">Similarweb</a>, só pelo navegador, sem os aplicativos.</p>
+    <p class="src"><span class="only-motion">{copy.square}</span>{copy.srcBefore} <a href="https://www.similarweb.com/blog/research/market-research/most-visited-websites/" target="_blank" rel="noopener">Similarweb</a>{copy.srcAfter}</p>
     <aside class="miss" data-sc-in aria-labelledby="missH">
       <div class="miss__body">
-        <p class="miss__live only-js"><b data-live="g">0</b> visitas no Google e <b class="volt" data-live="c">0</b> no ChatGPT desde que você chegou.</p>
-        <h3 class="disp" id="missH">Quem não acha você, fecha com outro.</h3>
-        <p class="miss__txt">Enquanto o contador sobe, tem gente procurando o que você vende e escolhendo quem aparece primeiro. Se não é você, é o seu concorrente. Eu descubro em que ponto seu negócio fica de fora do Google e das IAs, e conserto.</p>
+        <p class="miss__live only-js"><b data-live="g">0</b> {copy.liveG} <b class="volt" data-live="c">0</b> {copy.liveC}</p>
+        <h3 class="disp" id="missH">{copy.missTitle}</h3>
+        <p class="miss__txt">{copy.missText}</p>
       </div>
-      <CtaBlock label="Quero parar de perder cliente" hint="Vai direto pro WhatsApp. A mensagem já vai escrita." />
+      <CtaBlock label={copy.cta} hint={copy.hint} />
     </aside>
   </div>
 </section>

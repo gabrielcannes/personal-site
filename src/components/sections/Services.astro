@@ -1,12 +1,26 @@
 ---
 /* 5. Serviços. Fundo amarelo; cada linha entra com uma cortina da esquerda
    (data-sc-reveal, do scrollcraft). Os serviços vêm de data/site.ts. */
-import { services } from '../../data/site';
+import { content } from '../../data/site';
+import { getLang } from '../../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const { services } = content[lang];
+const copy = {
+  pt: {
+    title: 'O que eu faço pelo seu negócio.',
+    lead: 'O mais importante é seu cliente encontrar você. Site e IA entram quando fizerem sentido pra você.',
+  },
+  en: {
+    title: 'What I do for your business.',
+    lead: 'What matters most is your customers finding you. Websites and AI come in when they make sense for you.',
+  },
+}[lang];
 ---
 <section id="servicos" class="serv">
   <div class="sc-wrap">
-    <h2 class="disp">O que eu faço pelo seu negócio.</h2>
-    <p class="serv__lead">O mais importante é seu cliente encontrar você. Site e IA entram quando fizerem sentido pra você.</p>
+    <h2 class="disp">{copy.title}</h2>
+    <p class="serv__lead">{copy.lead}</p>
     {services.map((s) => (
       <div data-sc-act="flow">
         <article class="row" data-sc-reveal="left" data-sc-reveal-at="0.02 0.24">

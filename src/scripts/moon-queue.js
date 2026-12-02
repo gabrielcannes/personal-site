@@ -2,7 +2,7 @@
    Desenha no canvas de #chatgpt .space a Terra, a Lua, a fila crescendo e
    posiciona os rótulos (km, China, Lua, Terra). Acende os marcos da lista
    (.marks li[data-km]) quando a fila passa de cada distância. */
-import { $, clamp, VOLT } from './shared.js';
+import { $, clamp, fmtBi, fmtMil, VOLT } from './shared.js';
 
 const PESSOAS = 1.2e9, METROS = 0.40, FILA_KM = PESSOAS * METROS / 1000, LUA_KM = 384400, CHINA_KM = 17600;
 const frac = (v) => v - Math.floor(v);
@@ -13,6 +13,7 @@ export function initMoonQueue(reduce) {
   const num = $('#chatgpt .datum__big'), kmEl = box.querySelector('.space__km'), kmNum = kmEl.querySelector('span');
   const china = box.querySelector('.space__china'), moon = box.querySelector('.space__moon'), earth = box.querySelector('.space__earth');
   const items = [...document.querySelectorAll('.marks li')];
+  const done = num.textContent; // texto final ("1,2 bi" / "1.2B"), já vem no HTML
   let p = reduce || !window.IntersectionObserver ? 1 : 0; // progresso 0..1
 
   /* bolinha feita de quadrados, com luz vinda de cima à esquerda */
@@ -36,9 +37,9 @@ export function initMoonQueue(reduce) {
 
   function paint() {
     const km = FILA_KM * p;
-    const label = p >= 1 ? '1,2 bi' : (PESSOAS / 1e9 * p).toFixed(1).replace('.', ',') + ' bi';
+    const label = p >= 1 ? done : fmtBi(PESSOAS / 1e9 * p);
     if (num.textContent !== label) num.textContent = label;
-    kmNum.textContent = Math.round(km / 1000) + ' mil';
+    kmNum.textContent = fmtMil(km);
     items.forEach((li) => li.classList.toggle('on', km >= +li.getAttribute('data-km')));
     moon.classList.toggle('on', km >= LUA_KM);
 

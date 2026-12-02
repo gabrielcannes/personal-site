@@ -1,11 +1,17 @@
 ---
 /* Respiro entre os números e os serviços. */
+import { getLang } from '../../i18n';
+
+const copy = {
+  pt: { title: 'Seu próximo cliente tá aí no meio.', text: 'A questão é se ele vai achar você.' },
+  en: { title: 'Your next customer is somewhere in there.', text: 'The question is whether they’ll find you.' },
+}[getLang(Astro.currentLocale)];
 ---
 <section class="punch">
   <div class="sc-wrap">
     <i aria-hidden="true"></i>
-    <h2 class="disp">Seu próximo cliente tá aí no meio.</h2>
-    <p>A questão é se ele vai achar você.</p>
+    <h2 class="disp">{copy.title}</h2>
+    <p>{copy.text}</p>
   </div>
 </section>
 

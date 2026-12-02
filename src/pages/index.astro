@@ -1,36 +1,5 @@
 ---
-/* A página inteira, de cima pra baixo. Cada seção é um componente em
-   src/components/sections; o comportamento (animações, contadores) fica em
-   src/scripts, começando por main.js. */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hud from '../components/Hud.astro';
-import Hero from '../components/sections/Hero.astro';
-import Why from '../components/sections/Why.astro';
-import Numbers from '../components/sections/Numbers.astro';
-import Punch from '../components/sections/Punch.astro';
-import Services from '../components/sections/Services.astro';
-import How from '../components/sections/How.astro';
-import About from '../components/sections/About.astro';
-import Diagnostico from '../components/sections/Diagnostico.astro';
+/* Versão em português, na raiz. O conteúdo está em components/Page.astro. */
+import Page from '../components/Page.astro';
 ---
-<BaseLayout>
-  <a class="skip" href="#numeros">Pular para o conteúdo</a>
-  <canvas id="swarm" aria-hidden="true"></canvas>
-
-  <Hud />
-
-  <main>
-    <Hero />        {/* 1. abertura com a foto */}
-    <Why />         {/* 2. a frase */}
-    <Numbers />     {/* 3–4. Google, ChatGPT e tráfego ao vivo */}
-    <Punch />
-    <Services />    {/* 5. serviços */}
-    <How />         {/* 6. como funciona */}
-    <About />       {/* 7. quem faz */}
-    <Diagnostico /> {/* 8. chamada final */}
-  </main>
-</BaseLayout>
-
-<script>
-  import '../scripts/main.js';
-</script>
+<Page />

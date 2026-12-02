@@ -2,12 +2,28 @@
 /* Google: grade de 830 quadradinhos (cada um, 10 milhões de pessoas).
    Quem desenha e acende a grade é scripts/google-grid.js, pelo [data-grid]. */
 import Datum from './Datum.astro';
+import { getLang } from '../../i18n';
+
+const copy = {
+  pt: {
+    big: '4 bi+', text: 'de pessoas usam o buscador. É quase metade da humanidade.',
+    use: 'usam o Google', rest: 'resto do planeta',
+    note: 'Cada quadradinho são 10 milhões de pessoas. A grade inteira, 8,3 bilhões.',
+    sources: 'Fontes:', backlinko: 'estimativa citada pela Backlinko', undisclosed: '(o Google não divulga o total) e', un: 'projeção da ONU para 2026',
+  },
+  en: {
+    big: '4B+', text: 'people use the search engine. That’s almost half of humanity.',
+    use: 'use Google', rest: 'rest of the planet',
+    note: 'Each little square is 10 million people. The whole grid, 8.3 billion.',
+    sources: 'Sources:', backlinko: 'estimate cited by Backlinko', undisclosed: '(Google doesn’t disclose the total) and', un: 'UN projection for 2026',
+  },
+}[getLang(Astro.currentLocale)];
 ---
-<Datum id="google" who="Google" big="4 bi+" text="de pessoas usam o buscador. É quase metade da humanidade.">
+<Datum id="google" who="Google" big={copy.big} text={copy.text}>
   <canvas class="datum__grid" data-grid="google" aria-hidden="true"></canvas>
   <Fragment slot="foot">
-    <p class="legend only-js"><span><i aria-hidden="true"></i>usam o Google</span><span class="off"><i aria-hidden="true"></i>resto do planeta</span></p>
-    <p class="legend__note only-js">Cada quadradinho são 10 milhões de pessoas. A grade inteira, 8,3 bilhões.</p>
-    <p class="src">Fontes: <a href="https://backlinko.com/bing-users" target="_blank" rel="noopener">estimativa citada pela Backlinko</a> (o Google não divulga o total) e <a href="https://statisticstimes.com/demographics/world-population.php" target="_blank" rel="noopener">projeção da ONU para 2026</a>.</p>
+    <p class="legend only-js"><span><i aria-hidden="true"></i>{copy.use}</span><span class="off"><i aria-hidden="true"></i>{copy.rest}</span></p>
+    <p class="legend__note only-js">{copy.note}</p>
+    <p class="src">{copy.sources} <a href="https://backlinko.com/bing-users" target="_blank" rel="noopener">{copy.backlinko}</a> {copy.undisclosed} <a href="https://statisticstimes.com/demographics/world-population.php" target="_blank" rel="noopener">{copy.un}</a>.</p>
   </Fragment>
 </Datum>

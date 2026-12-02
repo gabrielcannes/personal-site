@@ -13,10 +13,13 @@ npm run preview  # serve o dist/ pra conferir
 
 ```
 src/
-├── pages/index.astro          a página, seção por seção, de cima pra baixo
-├── layouts/BaseLayout.astro   <head>, metadados, fontes e CSS global
-├── data/site.ts               textos e dados: WhatsApp, LinkedIn, serviços, passos…
+├── pages/index.astro          versão em português (/)
+├── pages/en/index.astro       versão em inglês (/en/)
+├── layouts/BaseLayout.astro   <head>, metadados, fontes, CSS global e detecção de idioma
+├── i18n/index.ts              lista de idiomas e getLang()
+├── data/site.ts               textos e dados por idioma: WhatsApp, LinkedIn, serviços, passos…
 ├── components/
+│   ├── Page.astro             a página, seção por seção, de cima pra baixo (igual nos dois idiomas)
 │   ├── Hud.astro              barra fixa do topo, com o contador ao vivo
 │   ├── WhatsAppButton.astro   botão amarelo do WhatsApp
 │   ├── CtaBlock.astro         botão grande + dica embaixo
@@ -41,6 +44,7 @@ src/
 │   ├── google-grid.js         canvas da grade do Google
 │   ├── moon-queue.js          canvas da fila até a Lua
 │   ├── data-tabs.js           marca a aba ativa do menu dos dados
+│   ├── lang-switch.js         guarda a escolha do link PT/EN
 │   ├── word-reveal.js         frase da seção 2
 │   ├── swarm.js               o enxame de quadradinhos (retrato, poeira, tráfego)
 │   └── portrait-dots.js       o retrato em pontos usado pelo enxame
@@ -50,6 +54,23 @@ src/
 └── lib/scrollcraft.js         motor de rolagem: lê os atributos data-sc-* do HTML
 public/                        arquivos servidos como estão (fontes e fotos)
 ```
+
+## Idiomas (português e inglês)
+
+- **Rotas**: português na raiz (`/`), inglês em `/en/`. As duas páginas usam o mesmo
+  `components/Page.astro`; cada componente pega o idioma com
+  `getLang(Astro.currentLocale)` e escolhe o texto num objeto `copy = { pt, en }`
+  no topo do arquivo. Textos compartilhados ficam em `content.pt` / `content.en`
+  em `data/site.ts`.
+- **Detecção automática**: um script no `<head>` da raiz manda pra `/en/` quem não
+  está num fuso horário de país lusófono (Brasil, Portugal, Angola…) **e** não usa o
+  navegador em português. Robôs de busca não são redirecionados.
+- **Escolha manual**: o link PT/EN do topo grava `localStorage.lang`, que passa a valer
+  mais que a detecção.
+- **Scripts**: números animados usam o `lang` do `<html>` (`1,2 bi` / `1.2B`), via
+  `fmtBi`, `fmtMil` e `fmtInt` em `scripts/shared.js`.
+- **SEO**: com `site: 'https://seu-dominio'` no `astro.config.mjs`, o `<head>` ganha os
+  links `hreflang` entre as duas versões.
 
 ## Como o comportamento funciona
 
