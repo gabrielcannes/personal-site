@@ -2,18 +2,16 @@
 import { defineConfig } from 'astro/config';
 import { loadEnv } from 'vite';
 
-/* Endereço público do site, sem barra no fim (ex.: https://gabrielcannes.com).
-   Vem de SITE_URL (no .env ou na hospedagem). Sem ele o site funciona, mas
-   ficam de fora o que precisa de endereço completo: canonical, hreflang,
-   og:url, imagem de compartilhamento absoluta, sitemap.xml. Ver .env.example. */
+/* Endereço público do site, sem barra no fim. Liga canonical, hreflang,
+   og:url, imagem de compartilhamento absoluta e sitemap.xml.
+   Padrão: o domínio de produção. SITE_URL (no .env ou na hospedagem) só é
+   necessário pra sobrescrever, ex.: num deploy de prévia. Ver .env.example. */
+const PRODUCTION_URL = 'https://gabrielcannes.com.br';
 const { SITE_URL } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
-if (!SITE_URL && process.argv.includes('build')) {
-  console.warn('\n⚠️  SITE_URL não definido: o build sai sem canonical, hreflang e sitemap. Ver .env.example.\n');
-}
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
-  site: SITE_URL || undefined,
+  site: SITE_URL || PRODUCTION_URL,
   trailingSlash: 'ignore',
   // O CSS (~8 KB comprimido) vai embutido no HTML, na ordem em que os
   // componentes aparecem: a primeira pintura não espera nenhum arquivo extra.
