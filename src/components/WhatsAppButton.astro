@@ -7,8 +7,10 @@ interface Props {
   size?: 'sm' | 'md' | 'lg';
   /* Rótulo para leitor de tela, quando o texto visível é curto demais. */
   ariaLabel?: string;
+  /* Onde o botão está, pro analytics (evento generate_lead): header, hero… */
+  location: string;
 }
-const { size = 'md', ariaLabel } = Astro.props;
+const { size = 'md', ariaLabel, location } = Astro.props;
 const { links } = content[getLang(Astro.currentLocale)];
 ---
 <a
@@ -17,4 +19,7 @@ const { links } = content[getLang(Astro.currentLocale)];
   target="_blank"
   rel="noopener"
   aria-label={ariaLabel}
+  data-track="generate_lead"
+  data-track-method="whatsapp"
+  data-track-cta_location={location}
 ><slot /></a>

@@ -1,25 +1,40 @@
 ---
-/* Esqueleto de toda página: <head>, metadados, fontes e estilos globais.
-   A ordem dos imports importa: global.css sobrescreve os tokens do scrollcraft.css. */
+/* Esqueleto de toda página: <head>, metadados (SEO e compartilhamento),
+   analytics, fontes e estilos globais.
+   A ordem dos imports importa: global.css sobrescreve os tokens do scrollcraft.css.
+
+   Props:
+     noindex      página fora da busca (ex.: 404): sem canonical, hreflang,
+                  dados estruturados nem detecção de idioma
+     title        título próprio (padrão: o da página inicial no idioma)
+     description  idem                                                       */
 import '../styles/scrollcraft.css';
 import '../styles/global.css';
 import { site, content } from '../data/site';
+import { structuredData } from '../data/schema';
 import { langs, langMeta, getLang } from '../i18n';
+
+interface Props {
+  noindex?: boolean;
+  title?: string;
+  description?: string;
+}
+const { noindex = false, title, description } = Astro.props;
 
 const lang = getLang(Astro.currentLocale);
 const t = content[lang];
 const meta = langMeta[lang];
-const person = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.name,
-  jobTitle: t.person.jobTitle,
-  sameAs: [t.links.linkedin],
-  knowsAbout: t.person.knowsAbout,
-};
+const pageTitle = title ?? t.title;
+const pageDescription = description ?? t.description;
 
-const favicon =
-  "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23060606'/><rect x='8' y='8' width='16' height='16' fill='%23D4FF3F'/></svg>";
+/* Endereços completos só existem com SITE_URL (astro.config.mjs). */
+const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : undefined);
+const canonical = noindex ? undefined : abs(meta.path);
+const ogImage = abs(t.ogImage) ?? t.ogImage;
+
+/* Google Analytics 4: só no build de produção e com PUBLIC_GA_ID definido. */
+const gaId = import.meta.env.PROD ? import.meta.env.PUBLIC_GA_ID : undefined;
+const gscVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 ---
 <!doctype html>
 <html lang={meta.html}>
@@ -29,11 +44,13 @@ const favicon =
 {/* Só na raiz (português): quem não está num país de língua portuguesa nem usa
     o navegador em português vai para /en/. A escolha feita no botão PT/EN
     (guardada em localStorage "lang") vale mais que a detecção. Robôs ficam
-    na página pedida, pra cada idioma ser indexado no seu endereço. */}
-{lang === 'pt' && (
+    na página pedida, pra cada idioma ser indexado no seu endereço.
+    Antes de redirecionar, guarda de onde a pessoa veio (sessionStorage
+    "langRedirect") pro analytics não perder a origem da visita. */}
+{lang === 'pt' && !noindex && (
   <script is:inline>(function(){try{
-var go=function(){location.replace('/en/'+location.search+location.hash)};
 var saved=localStorage.getItem('lang');
+var go=function(){window.__redirecting=1;try{sessionStorage.setItem('langRedirect',JSON.stringify({ref:document.referrer,auto:!saved}))}catch(e){}location.replace('/en/'+location.search+location.hash)};
 if(saved){if(saved==='en')go();return}
 if(/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent))return;
 var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
@@ -42,20 +59,67 @@ var first=(navigator.languages&&navigator.languages[0])||navigator.language||'';
 if(!ptZone&&!/^pt\b/i.test(first))go();
 }catch(e){}})()</script>
 )}
-<title>{t.title}</title>
-<meta name="description" content={t.description}>
+<title>{pageTitle}</title>
+<meta name="description" content={pageDescription}>
+<meta name="author" content={site.name}>
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}>
+{canonical && <link rel="canonical" href={canonical}>}
+{/* hreflang: diz ao Google que / e /en/ são a mesma página em dois idiomas. */}
+{!noindex && Astro.site && langs.map((l) => <link rel="alternate" hreflang={langMeta[l].html} href={abs(langMeta[l].path)}>)}
+{!noindex && Astro.site && <link rel="alternate" hreflang="x-default" href={abs('/')}>}
+{gscVerification && <meta name="google-site-verification" content={gscVerification}>}
+
+{/* Compartilhamento: WhatsApp, LinkedIn, Facebook (Open Graph) e X (Twitter). */}
 <meta property="og:type" content="website">
+<meta property="og:site_name" content={site.name}>
 <meta property="og:locale" content={meta.og}>
 {langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={langMeta[l].og}>)}
+{canonical && <meta property="og:url" content={canonical}>}
 <meta property="og:title" content={t.ogTitle}>
 <meta property="og:description" content={t.ogDescription}>
-{/* hreflang exige endereço completo: só sai quando `site` está no astro.config. */}
-{Astro.site && langs.map((l) => <link rel="alternate" hreflang={langMeta[l].html} href={new URL(langMeta[l].path, Astro.site)}>)}
-{Astro.site && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)}>}
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={t.ogImageAlt}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={t.ogTitle}>
+<meta name="twitter:description" content={t.ogDescription}>
+<meta name="twitter:image" content={ogImage}>
+<meta name="twitter:image:alt" content={t.ogImageAlt}>
+
+{/* Ícones: aba, Google (favicon.ico/svg), iPhone e Android (manifest). */}
 <meta name="theme-color" content={site.themeColor}>
-<link rel="icon" href={favicon}>
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
 <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+{!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData(lang, Astro.site))} />}
+
+{/* Google Analytics 4. Se a página veio de um redirecionamento de idioma,
+    devolve ao GA a origem real (page_referrer) e registra o evento. Os eventos
+    da página (cliques no WhatsApp etc.) ficam em scripts/analytics.js. */}
+{gaId && (
+  <Fragment>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+    <script is:inline define:vars={{ gaId }}>
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+if(!window.__redirecting){
+  gtag('js',new Date());
+  var cfg={page_language:document.documentElement.lang},from=null;
+  try{from=JSON.parse(sessionStorage.getItem('langRedirect'));sessionStorage.removeItem('langRedirect')}catch(e){}
+  if(from)cfg.page_referrer=from.ref;
+  gtag('config',gaId,cfg);
+  if(from&&from.auto)gtag('event','language_auto_redirect',{language:'en'});
+}
+    </script>
+  </Fragment>
+)}
+
 {/* Roda antes de pintar a tela: marca no <html> se há JavaScript (.js) e se
     a pessoa aceita movimento (.motion). Todo o CSS e os scripts leem isso. */}
 <script is:inline>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>

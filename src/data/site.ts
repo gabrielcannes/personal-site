@@ -3,13 +3,15 @@
    Os textos têm uma versão por idioma: content.pt e content.en. */
 import type { Lang } from '../i18n';
 
-const whatsappNumber = '5551998491213';
+export const whatsappNumber = '5551998491213';
 const linkedin = 'https://www.linkedin.com/in/gabriel-coelho-cannes-406a84140';
 const whatsapp = (message: string) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 export const site = {
   name: 'Gabriel Cannes',
   themeColor: '#060606',
+  /* foto usada nos dados estruturados (schema.org) */
+  photo: { src: '/assets/gabriel.webp', width: 1254, height: 1034 },
 };
 
 const pt = {
@@ -18,6 +20,9 @@ const pt = {
     'Faço pequenos e médios negócios aparecerem no Google e nas respostas de IA. AEO e SEO, criação de sites e atendimento com IA no WhatsApp.',
   ogTitle: 'Seu negócio na resposta',
   ogDescription: 'AEO e SEO, sites e IA para pequenos e médios negócios.',
+  /* imagem de compartilhamento (WhatsApp, LinkedIn, Google): public/og/ */
+  ogImage: '/og/og-pt.jpg',
+  ogImageAlt: 'Gabriel Cannes ao lado do título “Seu negócio na resposta.”',
   footer: 'Gabriel Cannes · AEO, SEO, sites e IA',
 
   links: {
@@ -104,6 +109,8 @@ const en: typeof pt = {
     'I help small and mid-sized businesses show up on Google and in AI answers. AEO and SEO, websites, and AI customer service on WhatsApp.',
   ogTitle: 'Your business in the answer',
   ogDescription: 'AEO and SEO, websites and AI for small and mid-sized businesses.',
+  ogImage: '/og/og-en.jpg',
+  ogImageAlt: 'Gabriel Cannes next to the headline “Your business in the answer.”',
   footer: 'Gabriel Cannes · AEO, SEO, websites and AI',
 
   links: {

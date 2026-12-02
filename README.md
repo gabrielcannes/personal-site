@@ -9,6 +9,24 @@ npm run build    # gera o site em dist/
 npm run preview  # serve o dist/ pra conferir
 ```
 
+## Antes de publicar
+
+1. **Variáveis de ambiente** (na hospedagem, ou num `.env` copiado de `.env.example`):
+   - `SITE_URL`: o domínio, ex. `https://gabrielcannes.com`. **Obrigatório em produção**:
+     sem ele o build avisa e sai sem canonical, hreflang, `og:url` e sitemap.
+   - `PUBLIC_GA_ID`: o ID do Google Analytics 4 (`G-…`). Vazio, o site não carrega analytics.
+     Só entra no build de produção; no `npm run dev` os eventos aparecem no console.
+   - `PUBLIC_GOOGLE_SITE_VERIFICATION`: opcional, se verificar o Search Console pela meta tag.
+2. **Google Search Console**: adicionar o domínio, enviar `https://SEU-DOMINIO/sitemap.xml`
+   e pedir indexação de `/` e `/en/`.
+3. **Google Analytics**: em Admin → Eventos, marcar `generate_lead` como evento-chave.
+   Pra ver os parâmetros nos relatórios, criar dimensões personalizadas (escopo evento)
+   para `cta_location`, `section` e `page_language`.
+4. **Conferir depois do deploy**: [Rich Results Test](https://search.google.com/test/rich-results)
+   (dados estruturados), [PageSpeed Insights](https://pagespeed.web.dev) (velocidade e SEO)
+   e a prévia de compartilhamento colando o link no WhatsApp/LinkedIn
+   ([Post Inspector](https://www.linkedin.com/post-inspector/) força o LinkedIn a reler).
+
 ## Onde fica cada coisa
 
 ```
@@ -16,8 +34,12 @@ src/
 ├── pages/index.astro          versão em português (/)
 ├── pages/en/index.astro       versão em inglês (/en/)
 ├── layouts/BaseLayout.astro   <head>, metadados, fontes, CSS global e detecção de idioma
+├── pages/404.astro            página de erro (bilíngue, fora da busca)
+├── pages/robots.txt.ts        gera /robots.txt
+├── pages/sitemap.xml.ts       gera /sitemap.xml com as duas versões (hreflang)
 ├── i18n/index.ts              lista de idiomas e getLang()
 ├── data/site.ts               textos e dados por idioma: WhatsApp, LinkedIn, serviços, passos…
+├── data/schema.ts             dados estruturados (schema.org) do <head>
 ├── components/
 │   ├── Page.astro             a página, seção por seção, de cima pra baixo (igual nos dois idiomas)
 │   ├── Hud.astro              barra fixa do topo, com o contador ao vivo
@@ -45,6 +67,7 @@ src/
 │   ├── moon-queue.js          canvas da fila até a Lua
 │   ├── data-tabs.js           marca a aba ativa do menu dos dados
 │   ├── lang-switch.js         guarda a escolha do link PT/EN
+│   ├── analytics.js           eventos do Google Analytics (lista no topo do arquivo)
 │   ├── word-reveal.js         frase da seção 2
 │   ├── swarm.js               o enxame de quadradinhos (retrato, poeira, tráfego)
 │   └── portrait-dots.js       o retrato em pontos usado pelo enxame
@@ -52,7 +75,8 @@ src/
 │   ├── scrollcraft.css        estilos base do motor de rolagem (não mexer)
 │   └── global.css             fontes, cores da marca, botões, utilitários
 └── lib/scrollcraft.js         motor de rolagem: lê os atributos data-sc-* do HTML
-public/                        arquivos servidos como estão (fontes e fotos)
+public/                        arquivos servidos como estão: fontes, fotos, ícones,
+                               imagens de compartilhamento (og/) e site.webmanifest
 ```
 
 ## Idiomas (português e inglês)
@@ -69,8 +93,24 @@ public/                        arquivos servidos como estão (fontes e fotos)
   mais que a detecção.
 - **Scripts**: números animados usam o `lang` do `<html>` (`1,2 bi` / `1.2B`), via
   `fmtBi`, `fmtMil` e `fmtInt` em `scripts/shared.js`.
-- **SEO**: com `site: 'https://seu-dominio'` no `astro.config.mjs`, o `<head>` ganha os
-  links `hreflang` entre as duas versões.
+- **SEO**: com `SITE_URL` definido, cada versão tem canonical própria e aponta para a
+  outra com `hreflang`, no `<head>` e no `sitemap.xml`.
+
+## SEO e analytics
+
+- **`<head>`** (`layouts/BaseLayout.astro`): título e descrição por idioma, canonical,
+  hreflang, Open Graph e Twitter com imagem 1200×630 (`public/og/og-pt.jpg` e
+  `og-en.jpg`), ícones e dados estruturados (`data/schema.ts`: WebSite, WebPage e
+  Person com os serviços).
+- **Imagens de compartilhamento**: se mudar o título da abertura, refaça as duas imagens
+  em `public/og/` (1200×630, JPEG, menos de 300 KB) e o texto alternativo `ogImageAlt`
+  em `data/site.ts`.
+- **Analytics**: o GA4 é carregado no `<head>`; os eventos ficam em
+  `scripts/analytics.js`. Para medir um clique novo, basta pôr no elemento
+  `data-track="nome_do_evento"` e os parâmetros em `data-track-<param>="valor"`.
+- **Redirecionamento de idioma**: antes de mandar pra `/en/`, o script guarda de onde a
+  pessoa veio; o GA recebe essa origem (`page_referrer`), então uma visita vinda do
+  Google continua contando como Google, e não como o próprio site.
 
 ## Como o comportamento funciona
 

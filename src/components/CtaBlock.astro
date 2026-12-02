@@ -6,11 +6,13 @@ import WhatsAppButton from './WhatsAppButton.astro';
 interface Props {
   label: string;
   hint: string;
+  /* pro analytics: onde fica esta chamada */
+  location: string;
 }
-const { label, hint } = Astro.props;
+const { label, hint, location } = Astro.props;
 ---
 <div class="cta">
-  <WhatsAppButton size="lg">{label}</WhatsAppButton>
+  <WhatsAppButton size="lg" location={location}>{label}</WhatsAppButton>
   <p class="hint">{hint}</p>
 </div>
 

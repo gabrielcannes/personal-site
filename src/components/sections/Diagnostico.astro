@@ -25,10 +25,10 @@ const copy = {
     <div class="one" id="one" aria-hidden="true"></div>
     <h2 class="disp">{copy.title}</h2>
     <p class="end__live">{copy.before} <b data-live="g">0</b> {copy.after}</p>
-    <CtaBlock label={copy.cta} hint={copy.hint} />
+    <CtaBlock location="final" label={copy.cta} hint={copy.hint} />
     <footer class="foot">
       <span>{footer}</span>
-      <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      <a href={links.linkedin} target="_blank" rel="noopener me" data-track="linkedin_click" data-track-cta_location="footer">LinkedIn</a>
     </footer>
   </div>
 </section>

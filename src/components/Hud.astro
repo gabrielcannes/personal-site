@@ -24,8 +24,8 @@ const copy = {
   <nav class="links" aria-label={copy.sections}>
     {nav.map((item) => <a href={item.href}>{item.label}</a>)}
   </nav>
-  <a class="lang" href={langMeta[other].path} hreflang={langMeta[other].html} lang={langMeta[other].html} data-lang={other} aria-label={copy.switchTo}>{langMeta[other].label}</a>
-  <WhatsAppButton size="sm" ariaLabel={copy.ctaLong}>{copy.cta}</WhatsAppButton>
+  <a class="lang" href={langMeta[other].path} hreflang={langMeta[other].html} lang={langMeta[other].html} data-lang={other} data-track="language_switch" data-track-language={other} aria-label={copy.switchTo}>{langMeta[other].label}</a>
+  <WhatsAppButton size="sm" location="header" ariaLabel={copy.ctaLong}>{copy.cta}</WhatsAppButton>
 </header>
 
 <style is:global>
