@@ -1,0 +1,36 @@
+---
+/* 6. Como funciona. A linha amarela sobre os passos cresce com a rolagem:
+   o scrollcraft escreve --sc-p (0 a 1) no act e o CSS lê. */
+import { steps, links } from '../../data/site';
+---
+<section id="como" class="how" data-sc-act="flow">
+  <div class="sc-wrap">
+    <h2 class="disp" data-sc-in>Três passos, com antes e depois.</h2>
+    <ol class="steps">
+      {steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+    </ol>
+    <div class="public" data-sc-in>
+      <p>No LinkedIn, publico uma série de testes com as mesmas 15 perguntas em diferentes IAs.</p>
+      <a href={links.linkedin} target="_blank" rel="noopener">Acompanhar no LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+.how{padding-block:clamp(6rem,16vh,11rem) 0}
+.how h2{font-size:clamp(2rem,5vw,5rem);max-width:16ch}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem;margin:clamp(3rem,8vh,5rem) 0 0;padding:2rem 0 0;list-style:none;border-top:1px solid var(--line);counter-reset:s}
+.steps::before{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;background:var(--sc-accent);transform-origin:0 50%;transform:scaleX(clamp(0,calc((var(--sc-p,1) - .22)*3.2),1))}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:block;font-weight:900;font-stretch:125%;font-size:3.4rem;line-height:1;color:var(--sc-accent)}
+.steps h3{margin:1.25rem 0 .6rem;font-size:1.35rem;font-weight:800;font-stretch:112%}
+.steps p{margin:0;max-width:34ch;line-height:1.6;color:var(--sc-ink-soft)}
+.public{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;margin-top:3.5rem;padding-block:1.5rem;border-block:1px solid var(--line)}
+.public p{margin:0;max-width:52ch;line-height:1.5}
+.public a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--sc-accent)}
+@media (max-width:860px){
+  .how h2{font-stretch:108%}
+  .steps{grid-template-columns:1fr;gap:2.25rem}
+}
+html:not(.motion) .steps::before{transform:none}
+</style>

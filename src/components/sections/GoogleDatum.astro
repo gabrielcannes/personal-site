@@ -1,0 +1,13 @@
+---
+/* Google: grade de 830 quadradinhos (cada um, 10 milhões de pessoas).
+   Quem desenha e acende a grade é scripts/google-grid.js, pelo [data-grid]. */
+import Datum from './Datum.astro';
+---
+<Datum id="google" who="Google" big="4 bi+" text="de pessoas usam o buscador. É quase metade da humanidade.">
+  <canvas class="datum__grid" data-grid="google" aria-hidden="true"></canvas>
+  <Fragment slot="foot">
+    <p class="legend only-js"><span><i aria-hidden="true"></i>usam o Google</span><span class="off"><i aria-hidden="true"></i>resto do planeta</span></p>
+    <p class="legend__note only-js">Cada quadradinho são 10 milhões de pessoas. A grade inteira, 8,3 bilhões.</p>
+    <p class="src">Fontes: <a href="https://backlinko.com/bing-users" target="_blank" rel="noopener">estimativa citada pela Backlinko</a> (o Google não divulga o total) e <a href="https://statisticstimes.com/demographics/world-population.php" target="_blank" rel="noopener">projeção da ONU para 2026</a>.</p>
+  </Fragment>
+</Datum>

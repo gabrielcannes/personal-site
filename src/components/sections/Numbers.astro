@@ -1,0 +1,52 @@
+---
+/* 3 e 4. Os números. Um bloco com menu grudado no topo (Google / ChatGPT /
+   Visitas) e as telas de dado embaixo. A aba ativa é marcada por
+   scripts/data-tabs.js. */
+import GoogleDatum from './GoogleDatum.astro';
+import ChatGptDatum from './ChatGptDatum.astro';
+import Traffic from './Traffic.astro';
+
+const tabs = [
+  { href: '#google', label: 'Google' },
+  { href: '#chatgpt', label: 'ChatGPT' },
+  { href: '#trafego', label: 'Visitas' },
+];
+---
+<div class="data">
+  <nav class="tabs" aria-label="Dados">
+    {tabs.map((t) => <a href={t.href}>{t.label}</a>)}
+  </nav>
+
+  <section id="numeros" class="intro">
+    <div class="sc-wrap">
+      <h2 class="disp">Onde seu cliente procura.</h2>
+      <p>O planeta tem 8,3 bilhões de pessoas. Veja quantas passam pelo Google e pelo ChatGPT.</p>
+    </div>
+  </section>
+
+  <GoogleDatum />
+  <ChatGptDatum />
+  <Traffic />
+</div>
+
+<style is:global>
+.data{position:relative}
+.tabs{position:sticky;top:var(--hud);z-index:50;display:flex;height:var(--tabs);padding:0 var(--sc-gutter);background:var(--sc-canvas);border-block:1px solid var(--line)}
+.tabs a{display:flex;align-items:center;justify-content:center;min-width:10rem;border-right:1px solid var(--line);font-weight:800;font-stretch:118%;font-size:.85rem;text-transform:uppercase;text-decoration:none;color:var(--sc-ink-soft)}
+.tabs a:first-child{border-left:1px solid var(--line)}
+.tabs a:hover{color:var(--sc-ink)}
+.tabs a:focus-visible{outline-offset:-4px}
+.tabs a[aria-current]{background:var(--sc-ink);color:#0A0A0A}
+.tabs a[aria-current][href="#chatgpt"]{background:var(--sc-accent)}
+.intro{padding-block:clamp(4rem,13vh,8rem)}
+.intro h2{font-size:clamp(2.2rem,6vw,6rem);max-width:15ch}
+.intro p{margin:1.5rem 0 0;max-width:44ch;font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.55;color:var(--sc-ink-soft)}
+
+@media (max-width:860px){
+  .tabs{padding:0}
+  .tabs a{flex:1;min-width:0;font-size:.74rem}
+  .tabs a:first-child{border-left:0}
+  .tabs a:last-child{border-right:0}
+  .intro h2{font-stretch:108%}
+}
+</style>

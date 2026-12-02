@@ -1,0 +1,47 @@
+---
+/* 8. O ponto final. Tela presa (pin) com a chamada pro WhatsApp e o rodapé.
+   O quadrado amarelo (#one) é onde o enxame termina. */
+import CtaBlock from '../CtaBlock.astro';
+import { site, links } from '../../data/site';
+---
+<section id="diagnostico" data-sc-act="pin" data-sc-span="1.3">
+  <div data-sc-stage class="end" id="endStage">
+    <div class="one" id="one" aria-hidden="true"></div>
+    <h2 class="disp">Entre bilhões de perguntas, seu negócio aparece?</h2>
+    <p class="end__live">Desde que você abriu esta página, o Google recebeu cerca de <b data-live="g">0</b> visitas. Quantas podiam ter sido suas?</p>
+    <CtaBlock label="Pedir diagnóstico no WhatsApp" hint="É só mandar. A mensagem já vai escrita." />
+    <footer class="foot">
+      <span>{site.footer}</span>
+      <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    </footer>
+  </div>
+</section>
+
+<style is:global>
+.end{display:flex;flex-direction:column;justify-content:center;min-height:100vh;min-height:100svh;padding:var(--hud) var(--sc-gutter) 4.5rem}
+.one{width:26px;height:26px;margin-bottom:clamp(1rem,4vh,2.5rem);background:var(--sc-accent)}
+.motion .one{animation:blip 1.9s ease-in-out infinite}
+@keyframes blip{50%{transform:scale(1.14)}}
+.end h2{font-size:clamp(2rem,min(5.4vw,9vh),5.6rem);max-width:17ch}
+.end__live{margin:1.5rem 0 0;max-width:54ch;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.5;color:var(--sc-ink-soft)}
+.end__live b{color:var(--sc-ink);font-variant-numeric:tabular-nums}
+html:not(.js) .end__live{display:none}
+.foot{position:absolute;left:var(--sc-gutter);right:var(--sc-gutter);bottom:0;display:flex;justify-content:space-between;gap:1rem;min-height:3.5rem;align-items:center;border-top:1px solid var(--line);font-size:.8rem;color:var(--sc-ink-soft)}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+
+@media (max-width:860px){
+  .end h2{font-stretch:108%}
+  .end{justify-content:center;padding-top:calc(var(--hud) + 1.25rem);padding-bottom:calc(var(--ticker) + 3.75rem)}
+  .foot{bottom:var(--ticker)}
+  .foot span{display:none}
+  .foot{justify-content:flex-end}
+}
+@media (max-width:860px) and (max-height:700px){
+  .end h2{font-size:1.65rem}
+  .end__live{margin-top:.75rem;font-size:.92rem}
+  .one{margin-bottom:.75rem;width:20px;height:20px}
+}
+
+/* sem movimento: a tela não fica presa */
+html:not(.motion) .end{position:relative}
+</style>

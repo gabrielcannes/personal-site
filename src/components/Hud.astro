@@ -1,0 +1,45 @@
+---
+/* Barra fixa do topo: marca, contador ao vivo, menu e botão.
+   Os números <b data-live> são atualizados por scripts/live-counter.js. */
+import WhatsAppButton from './WhatsAppButton.astro';
+import { site, nav } from '../data/site';
+---
+<header class="hud">
+  <a class="mark" href="#inicio"><i aria-hidden="true"></i>{site.name}</a>
+  <p class="live">
+    <span class="since">Desde que você chegou:</span>
+    <span><b data-live="g">0</b> <span class="tail">visitas no </span>google.com</span>
+    <span class="volt"><b data-live="c">0</b> <span class="site">no </span>chatgpt.com</span>
+  </p>
+  <nav class="links" aria-label="Seções">
+    {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+  </nav>
+  <WhatsAppButton size="sm" ariaLabel="Pedir diagnóstico no WhatsApp">Pedir diagnóstico</WhatsAppButton>
+</header>
+
+<style is:global>
+.hud{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;align-items:center;gap:1.6rem;height:var(--hud);padding:0 var(--sc-gutter);background:var(--sc-canvas);border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:center;gap:.65rem;margin-right:auto;font-weight:800;font-stretch:112%;text-decoration:none;white-space:nowrap;min-height:44px}
+.mark i{width:13px;height:13px;background:var(--sc-accent)}
+.live{display:flex;gap:1.1rem;margin:0;font:400 .72rem/1.4 var(--mono);color:var(--sc-ink-soft);white-space:nowrap}
+.live b{display:inline-block;min-width:8.5ch;text-align:right;font-weight:600;color:var(--sc-ink);font-variant-numeric:tabular-nums}
+.live .volt b{min-width:7ch;color:var(--sc-accent)}
+html:not(.js) .live{display:none}
+.links{display:flex;gap:.4rem}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;font-size:.9rem;text-decoration:none}
+.links a:hover{color:var(--sc-accent)}
+
+@media (max-width:1340px){.links{display:none}}
+@media (max-width:1100px){.live .since{display:none}}
+@media (max-width:980px){.live .tail{display:none}}
+@media (max-width:860px){
+  .hud{gap:.75rem}
+  .mark{font-size:.92rem}
+  /* o contador desce pra uma faixa no rodapé; a barra de cima fica limpa */
+  .hud .live{position:fixed;left:0;right:0;bottom:0;justify-content:center;gap:.9rem;height:calc(var(--ticker) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);align-items:center;background:var(--sc-canvas);border-top:1px solid var(--line);font-size:.66rem}
+  .live .since{display:none}
+  .live b{min-width:0}
+  .live .tail{display:none}
+}
+@media (max-width:420px){.mark{font-size:.84rem}.mark i{width:11px;height:11px}.live .volt .site{display:none}}
+</style>

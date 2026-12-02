@@ -1,0 +1,39 @@
+---
+/* 2. A frase. As palavras do título acendem uma a uma conforme a rolagem
+   (scripts/word-reveal.js, pelo id #words). */
+import { creds } from '../../data/site';
+
+const words = ['Muita', 'gente', 'já', 'pergunta', { text: 'pra IA', highlight: true }, 'antes', 'de', 'escolher.'];
+---
+<section id="porque" class="why">
+  <div class="sc-wrap">
+    <ul class="creds">{creds.map((c) => <li>{c}</li>)}</ul>
+    <h2 class="disp" id="words">
+      {words.map((w, i) => (
+        <Fragment>
+          {i > 0 && ' '}
+          {typeof w === 'string' ? <span>{w}</span> : <span class="hl">{w.text}</span>}
+        </Fragment>
+      ))}
+    </h2>
+    <p data-sc-in>A pessoa pergunta, recebe a resposta na hora e muitas vezes nem clica em nenhum resultado. Se o seu negócio não aparece ali, ela pode nem ficar sabendo que ele existe.</p>
+  </div>
+</section>
+
+<style is:global>
+.why{padding-block:clamp(2rem,6vh,4rem) clamp(7rem,22vh,15rem)}
+.creds{display:flex;flex-wrap:wrap;column-gap:2rem;margin:0 0 clamp(6rem,18vh,12rem);padding:0;list-style:none;border-block:1px solid var(--line)}
+.creds li{flex:1 1 15rem;padding:1.1rem 0;font:400 .8rem/1.4 var(--mono)}
+.why h2{font-size:clamp(2.1rem,6.2vw,6.2rem);max-width:15ch;line-height:1.08}
+.why h2 span{transition:opacity .25s}
+.motion .why h2 span{opacity:.14}
+.motion .why h2 span.on{opacity:1}
+.why h2 .hl{padding:0 .12em;background:var(--sc-accent);color:var(--sc-accent-ink);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.why p{margin:2.5rem 0 0;max-width:48ch;font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.6;color:var(--sc-ink-soft)}
+
+@media (max-width:860px){
+  .why h2{font-stretch:110%}
+  .creds{margin-bottom:5rem;padding-block:.5rem}
+  .creds li{flex-basis:100%;padding:.4rem 0}
+}
+</style>

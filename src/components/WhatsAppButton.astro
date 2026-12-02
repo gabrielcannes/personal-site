@@ -1,0 +1,18 @@
+---
+/* Botão amarelo que abre o WhatsApp com a mensagem já escrita. */
+import { links } from '../data/site';
+
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  /* Rótulo para leitor de tela, quando o texto visível é curto demais. */
+  ariaLabel?: string;
+}
+const { size = 'md', ariaLabel } = Astro.props;
+---
+<a
+  class:list={['btn', size !== 'md' && `btn--${size}`]}
+  href={links.whatsapp}
+  target="_blank"
+  rel="noopener"
+  aria-label={ariaLabel}
+><slot /></a>

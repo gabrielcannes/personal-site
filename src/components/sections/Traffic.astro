@@ -1,0 +1,77 @@
+---
+/* 4. O tráfego. Contadores ao vivo ([data-live], scripts/live-counter.js) e
+   faixas por onde passam quadradinhos de mil visitas (#laneG / #laneC,
+   desenhadas no canvas do enxame em scripts/swarm.js). */
+import CtaBlock from '../CtaBlock.astro';
+
+const lanes = [
+  { name: 'Google', key: 'g', id: 'laneG', perSecond: '33 mil', perMonth: '88,4 bi', volt: false },
+  { name: 'ChatGPT', key: 'c', id: 'laneC', perSecond: '2,3 mil', perMonth: '6 bi', volt: true },
+];
+---
+<section id="trafego" class="traffic">
+  <div class="sc-wrap">
+    <h2 class="disp">O movimento não para.</h2>
+    <p class="traffic__sub only-js">Quantas visitas o Google e o ChatGPT receberam desde que você abriu esta página.</p>
+    {lanes.map((l) => (
+      <div class:list={['lane', l.volt && 'lane--volt']}>
+        <h3 class="lane__name">{l.name}</h3>
+        <div class="lane__head">
+          <span class="lane__count" data-live={l.key}>0</span>
+          <p class="lane__rate"><span><b>{l.perSecond}</b> visitas por segundo</span><span><b>{l.perMonth}</b> visitas por mês</span></p>
+        </div>
+        <div class="lane__flow" id={l.id} aria-hidden="true"></div>
+      </div>
+    ))}
+    <p class="src"><span class="only-motion">Cada quadradinho da faixa são mil visitas. </span>Contas feitas sobre a média de outubro de 2026 da <a href="https://www.similarweb.com/blog/research/market-research/most-visited-websites/" target="_blank" rel="noopener">Similarweb</a>, só pelo navegador, sem os aplicativos.</p>
+    <aside class="miss" data-sc-in aria-labelledby="missH">
+      <div class="miss__body">
+        <p class="miss__live only-js"><b data-live="g">0</b> visitas no Google e <b class="volt" data-live="c">0</b> no ChatGPT desde que você chegou.</p>
+        <h3 class="disp" id="missH">Quem não acha você, fecha com outro.</h3>
+        <p class="miss__txt">Enquanto o contador sobe, tem gente procurando o que você vende e escolhendo quem aparece primeiro. Se não é você, é o seu concorrente. Eu descubro em que ponto seu negócio fica de fora do Google e das IAs, e conserto.</p>
+      </div>
+      <CtaBlock label="Quero parar de perder cliente" hint="Vai direto pro WhatsApp. A mensagem já vai escrita." />
+    </aside>
+  </div>
+</section>
+
+<style is:global>
+.traffic{scroll-margin-top:var(--tabs)}
+.traffic{padding-block:clamp(4rem,10vh,7rem) clamp(6rem,16vh,10rem);border-top:1px solid var(--line)}
+.traffic h2{font-size:clamp(2.6rem,7.6vw,7.6rem)}
+.traffic__sub{margin:1.25rem 0 0;max-width:46ch;font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--sc-ink-soft)}
+.lane{margin-top:clamp(3rem,8vh,5rem);padding-top:1.5rem;border-top:1px solid var(--line)}
+.lane__name{margin:0;font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(1rem,1.8vw,1.5rem)}
+.lane__count{display:block;margin-top:.5rem;font-weight:900;font-stretch:118%;font-size:clamp(3rem,10vw,10rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.lane__flow{height:clamp(56px,10vh,96px);margin-block:1rem}
+.motion .lane__flow{border-left:2px solid var(--line);border-right:2px solid var(--line)}
+html:not(.motion) .lane__flow{display:none}
+html:not(.js) .lane__count{display:none}
+.lane__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.25rem 3rem}
+.lane__rate{display:flex;gap:clamp(1.5rem,3vw,3rem);margin:0;padding-bottom:.4rem}
+.lane__rate span{font:400 .78rem/1.5 var(--mono);color:var(--sc-ink-soft);white-space:nowrap}
+.lane__rate b{display:block;font:900 clamp(1.7rem,3.2vw,3.1rem)/1.05 var(--sc-font-display);font-stretch:118%;text-transform:uppercase;color:var(--sc-ink)}
+.lane--volt .lane__name,.lane--volt .lane__count,.lane--volt .lane__rate b{color:var(--sc-accent)}
+.traffic .src{margin-top:2.5rem;max-width:70ch}
+
+/* o quadro "Quem não acha você, fecha com outro" */
+.miss{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem clamp(2rem,5vw,5rem);align-items:end;margin-top:clamp(3rem,8vh,5rem);padding:clamp(1.5rem,3.5vw,3.25rem);background:var(--sc-surface);border:2px solid var(--sc-accent)}
+.miss__live{margin:0 0 1.4rem;font:600 .85rem/1.5 var(--mono);color:var(--sc-ink-soft)}
+.miss__live b{color:var(--sc-ink);font-variant-numeric:tabular-nums}
+.miss__live b.volt{color:var(--sc-accent)}
+html:not(.js) .miss__live{display:none}
+.miss h3{max-width:15ch;font-size:clamp(2rem,4.8vw,4.8rem)}
+.miss__txt{margin:1.4rem 0 0;max-width:54ch;font-size:clamp(1.05rem,1.45vw,1.28rem);line-height:1.55}
+.miss .cta{margin-top:0}
+.miss .hint{max-width:26ch}
+
+@media (max-width:1180px){.miss{grid-template-columns:minmax(0,1fr)}.miss .hint{max-width:none}}
+@media (max-width:860px){
+  .lane__count{font-size:clamp(3rem,13.6vw,7rem)}
+  .traffic h2,.miss h3{font-stretch:108%}
+  .miss{grid-template-columns:minmax(0,1fr);padding:1.25rem}
+  .miss h3{font-size:1.9rem;max-width:12ch}
+  .miss__live{margin-bottom:1rem;font-size:.78rem}
+  .miss__txt{margin-top:1rem;font-size:1rem}
+}
+</style>

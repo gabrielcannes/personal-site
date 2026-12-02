@@ -1,0 +1,33 @@
+---
+/* 7. Quem faz. */
+import { spec } from '../../data/site';
+---
+<section id="sobre">
+  <div class="sc-wrap about">
+    <div class="about__text" data-sc-in>
+      <h2 class="disp">Quem faz.</h2>
+      <p class="about__lead">Sou o Gabriel, desenvolvedor de software sênior, com mais de 5 anos de experiência e pós-graduação em AI Engineering.</p>
+      <p>Trabalhei em multinacionais como HP e Dell e atuei como consultor no Banrisul.</p>
+      <p>Hoje uso essa bagagem para ajudar negócios a aparecer no Google e nas respostas de IA.</p>
+    </div>
+    <ul class="spec" data-sc-in>
+      {spec.map((s) => <li><b>{s.name}</b><span>{s.kind}</span></li>)}
+    </ul>
+  </div>
+</section>
+
+<style is:global>
+.about h2{font-size:clamp(2rem,5vw,5rem);max-width:16ch}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem 5rem;padding-block:clamp(7rem,18vh,12rem)}
+.about__lead{margin:2rem 0 0;font-size:clamp(1.15rem,1.8vw,1.55rem);line-height:1.5}
+.about__text p:not(.about__lead){margin:1.25rem 0 0;max-width:48ch;line-height:1.65;color:var(--sc-ink-soft)}
+.spec{align-self:end;margin:0;padding:0;list-style:none}
+.spec li{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;padding:1.35rem 0;border-top:1px solid var(--line)}
+.spec li:last-child{border-bottom:1px solid var(--line)}
+.spec b{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(1.5rem,2.9vw,2.9rem);line-height:1}
+.spec span{font:400 .8rem/1.4 var(--mono);color:var(--sc-ink-soft)}
+@media (max-width:860px){
+  .about h2{font-stretch:108%}
+  .about{grid-template-columns:1fr}
+}
+</style>

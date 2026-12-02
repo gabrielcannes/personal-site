@@ -1,0 +1,53 @@
+---
+/* 1. Abertura. Tela presa (pin) enquanto a foto vira pontos ao rolar.
+   A foto aparece por uma linha de varredura: tudo isso em scripts/swarm.js,
+   que usa os ids #photo e #scanline. */
+import WhatsAppButton from '../WhatsAppButton.astro';
+---
+<section id="inicio" data-sc-act="pin" data-sc-span="1.9">
+  <div data-sc-stage class="hero">
+    <div class="hero__person" id="person">
+      <picture>
+        <source media="(max-width:860px)" srcset="/assets/gabriel-m.webp">
+        <img id="photo" src="/assets/gabriel.webp" width="1254" height="1034" alt="Gabriel Cannes, de óculos e casaco preto, sorrindo" fetchpriority="high">
+      </picture>
+      <i class="scanline" id="scanline" aria-hidden="true"></i>
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__copy">
+      <h1 class="disp">Seu negócio<br>na resposta.</h1>
+      <div class="hero__row">
+        <p class="hero__lede">Eu faço seu negócio, sua marca ou seu produto aparecer no Google e nas respostas de IA. Também crio sites e atendimento com IA no WhatsApp.</p>
+        <WhatsAppButton>Pedir diagnóstico no WhatsApp</WhatsAppButton>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+.hero{min-height:100vh;min-height:100svh;overflow:hidden}
+.hero__person{position:absolute;right:3vw;bottom:0;height:min(calc(100svh - var(--hud) - 8px),64vw);aspect-ratio:1254/1034}
+.hero__person img{width:100%;height:100%;max-width:none}
+.scanline{position:absolute;left:-4%;right:-4%;top:0;height:2px;background:var(--sc-accent);opacity:0}
+.hero__scrim{position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(to top,rgba(6,6,6,.94) 0%,rgba(6,6,6,.78) 45%,rgba(6,6,6,0) 100%)}
+.hero__copy{position:absolute;left:var(--sc-gutter);bottom:clamp(1.5rem,6vh,4rem)}
+.hero h1{font-size:clamp(2.2rem,min(6.6vw,11.5vh),7.4rem)}
+.hero__row{display:flex;align-items:center;gap:2rem;margin-top:1.5rem}
+.hero__lede{margin:0;max-width:40ch;font-size:clamp(1rem,1.25vw,1.15rem);line-height:1.5}
+
+@media (max-width:860px){
+  .hero__person{right:auto;left:50%;translate:-50% 0;bottom:auto;top:calc(var(--hud) + 2px);height:min(106vw,50svh)}
+  .hero__scrim{height:56%}
+  .hero__copy{right:var(--sc-gutter);bottom:calc(var(--ticker) + 1.25rem)}
+  .hero h1{font-size:clamp(2rem,9.6vw,4.6rem);font-stretch:110%}
+  .hero__row{display:block;margin-top:1rem}
+  .hero__lede{margin-bottom:1.1rem;font-size:.98rem}
+}
+@media (max-width:860px) and (max-height:700px){
+  .hero__lede{font-size:.88rem}
+}
+
+/* sem movimento: a tela não fica presa e a varredura some */
+html:not(.motion) .hero{position:relative}
+html:not(.motion) .scanline{display:none}
+</style>

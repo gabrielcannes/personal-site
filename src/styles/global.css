@@ -1,0 +1,59 @@
+/* ============================================================================
+   global.css: a marca do site por cima do scrollcraft.css
+   ----------------------------------------------------------------------------
+   Aqui ficam só as coisas que valem pra página inteira: fontes, cores, botões
+   e utilitários. O estilo de cada seção mora no próprio componente, em
+   src/components/sections/*.astro.
+
+   Classes que o JavaScript coloca no <html> (ver BaseLayout.astro):
+     .js      o navegador roda JavaScript
+     .motion  e a pessoa não pediu movimento reduzido
+   ========================================================================== */
+
+@font-face{font-family:'Archivo';src:url(/fonts/archivo-latin-standard-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url(/fonts/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+
+:root{
+  --sc-canvas:#060606;--sc-surface:#101010;--sc-ink:#F2F2EC;--sc-ink-soft:#A8A8A0;
+  --sc-accent:#D4FF3F;--sc-accent-ink:#0A0A0A;
+  --sc-font-display:'Archivo',system-ui,sans-serif;--sc-font-text:'Archivo',system-ui,sans-serif;
+  --mono:'Geist Mono',ui-monospace,monospace;--line:rgba(242,242,236,.18);
+  --hud:68px;   /* altura da barra de cima */
+  --tabs:52px;  /* altura do menu Google / ChatGPT / Visitas */
+}
+html{scroll-padding-top:var(--hud)}
+a:focus-visible,button:focus-visible,input:focus-visible{border-radius:0}
+
+/* o canvas do enxame fica atrás de tudo (ver scripts/swarm.js) */
+#swarm{position:fixed;left:0;top:0;z-index:0;max-width:none;pointer-events:none}
+main{position:relative;z-index:1}
+
+.skip{position:fixed;left:1rem;top:-4rem;z-index:90;background:var(--sc-accent);color:#0A0A0A;padding:.7rem 1rem}
+.skip:focus{top:1rem}
+
+/* títulos grandes, largos e em caixa alta */
+.disp{margin:0;font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.98;letter-spacing:-.012em;text-wrap:balance}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.6rem;background:var(--sc-accent);color:var(--sc-accent-ink);border:0;border-radius:0;font-weight:750;font-stretch:112%;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .16s,transform .12s}
+.btn:hover{background:#fff}
+.btn:active{transform:translateY(1px)}
+.btn--sm{min-height:42px;padding:0 1rem;font-size:.9rem}
+.btn--lg{min-height:64px;padding:0 2.2rem;font-size:1.15rem}
+
+/* utilitários */
+.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.src{margin:0;font-size:.76rem;line-height:1.6;color:var(--sc-ink-soft)}
+.src a{color:inherit;display:inline-block;padding-block:.2rem}
+
+/* só aparece com JavaScript / só aparece com movimento */
+html:not(.js) .only-js,html:not(.motion) .only-motion{display:none}
+html:not(.motion) #swarm{display:none}
+
+@media (max-width:860px){
+  /* --ticker: faixa do contador, que desce pro rodapé no celular */
+  :root{--hud:60px;--ticker:36px;--tabs:46px}
+  .btn--sm{padding:0 .75rem;font-size:.8rem}
+  .btn--lg{min-height:58px;padding:0 1rem;font-size:1rem;text-align:center}
+  body{padding-bottom:0}
+}

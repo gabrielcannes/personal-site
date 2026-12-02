@@ -1,0 +1,40 @@
+---
+/* 5. Serviços. Fundo amarelo; cada linha entra com uma cortina da esquerda
+   (data-sc-reveal, do scrollcraft). Os serviços vêm de data/site.ts. */
+import { services } from '../../data/site';
+---
+<section id="servicos" class="serv">
+  <div class="sc-wrap">
+    <h2 class="disp">O que eu faço pelo seu negócio.</h2>
+    <p class="serv__lead">O mais importante é seu cliente encontrar você. Site e IA entram quando fizerem sentido pra você.</p>
+    {services.map((s) => (
+      <div data-sc-act="flow">
+        <article class="row" data-sc-reveal="left" data-sc-reveal-at="0.02 0.24">
+          <h3 class="disp">{s.title}</h3>
+          <div>
+            <p class="row__what">{s.what}</p>
+            <ul>{s.items.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        </article>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style is:global>
+.serv{position:relative;background:var(--sc-accent);color:var(--sc-accent-ink);padding-block:clamp(5rem,13vh,9rem)}
+.serv :focus-visible{outline-color:#0A0A0A}
+.serv ::selection{background:#0A0A0A;color:var(--sc-accent)}
+.serv h2{font-size:clamp(2.2rem,5.6vw,5.6rem);max-width:17ch}
+.serv__lead{margin:1.5rem 0 clamp(3rem,8vh,5rem);max-width:46ch;font-size:clamp(1.1rem,1.5vw,1.3rem);font-weight:550}
+.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.5rem 4rem;padding-block:clamp(2.5rem,7vh,4.5rem);border-top:3px solid #0A0A0A}
+.row h3{margin:0;font-size:clamp(1.9rem,4.4vw,4.4rem)}
+.row__what{margin:0 0 1.25rem;font-size:clamp(1.15rem,1.7vw,1.45rem);font-weight:700;line-height:1.35}
+.row ul{margin:0;padding:0;list-style:none}
+.row li{display:flex;gap:.85rem;padding:.8rem 0;border-top:1px solid rgba(10,10,10,.35);line-height:1.45;font-weight:500}
+.row li::before{content:"";flex:none;width:9px;height:9px;margin-top:.42em;background:#0A0A0A}
+@media (max-width:860px){
+  .serv h2,.row h3{font-stretch:108%}
+  .row{grid-template-columns:1fr}
+}
+</style>

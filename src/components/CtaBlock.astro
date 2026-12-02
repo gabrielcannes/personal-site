@@ -1,0 +1,26 @@
+---
+/* Chamada final: botão grande do WhatsApp com uma dica embaixo.
+   Usado no fim da seção de tráfego e na última tela. */
+import WhatsAppButton from './WhatsAppButton.astro';
+
+interface Props {
+  label: string;
+  hint: string;
+}
+const { label, hint } = Astro.props;
+---
+<div class="cta">
+  <WhatsAppButton size="lg">{label}</WhatsAppButton>
+  <p class="hint">{hint}</p>
+</div>
+
+<style is:global>
+.cta{margin-top:clamp(1.5rem,4vh,2.5rem);display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}
+.hint{margin:0;font-size:.85rem;color:var(--sc-ink-soft)}
+@media (max-width:860px){
+  .cta{align-items:stretch}
+}
+@media (max-width:860px) and (max-height:700px){
+  .cta{margin-top:1rem;gap:.6rem}
+}
+</style>
