@@ -24,7 +24,9 @@ const copy = {
   <div data-sc-stage class="hero">
     <div class="hero__person" id="person">
       <picture>
-        <source media="(max-width:860px)" srcset="/assets/gabriel-m.webp">
+        <source media="(max-width:860px)" srcset="/assets/gabriel-m.avif" type="image/avif">
+        <source media="(max-width:860px)" srcset="/assets/gabriel-m.webp" type="image/webp">
+        <source srcset="/assets/gabriel.avif" type="image/avif">
         <img id="photo" src="/assets/gabriel.webp" width="1254" height="1034" alt={copy.alt} fetchpriority="high">
       </picture>
       <i class="scanline" id="scanline" aria-hidden="true"></i>

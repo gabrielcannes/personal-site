@@ -26,6 +26,9 @@ export function initSwarm() {
   var lanes = [{ el: $('#laneG'), rate: RATE.g / 1000, color: INK }, { el: $('#laneC'), rate: RATE.c / 1000, color: VOLT }];
 
   var drawnScene = '', streamOn = false, lastShown = -1, t0 = scrollY < 10 ? null : -1e9, last = 0, lastScene = '', anchorY = null, streamA = 0;
+  /* settled: no quadro anterior nenhum ponto se moveu; lastKey: o que define
+     os alvos dos pontos naquele quadro. Se nada disso mudou, pula o laço. */
+  var settled = false, lastKey = '', lastMask = '';
 
   /* ---- tamanho do canvas, com limite de densidade pra poupar GPU ---- */
   var W = 0, H = 0, dirty = true;
@@ -120,14 +123,22 @@ export function initSwarm() {
     if (sc === 'face' && fine) {
       lens = mx > r.left && mx < r.right && my > r.top && my < r.bottom && hp < 0.4;
       var mask = lens ? 'radial-gradient(circle at ' + (mx - r.left) + 'px ' + (my - r.top) + 'px, transparent 0 62px, #000 104px)' : '';
-      photo.style.webkitMaskImage = mask; photo.style.maskImage = mask;
+      if (mask !== lastMask) { lastMask = mask; photo.style.webkitMaskImage = mask; photo.style.maskImage = mask; }
     }
 
-    for (i = 0; i < buckets.length; i++) buckets[i].length = 0;
     var explode = smooth(0.46, 0.74, hp), face = sc === 'face' ? r.width / DOTS.c : 0, moving = false;
 
+    /* página parada: os alvos são os mesmos do quadro anterior e os pontos já
+       chegaram. Pula o laço de milhares de pontos (poupa CPU e bateria) e
+       reaproveita os grupos de cor do último quadro. A poeira se move sempre. */
+    var key = sc + '|' + W + '|' + H + (sc === 'face' ? '|' + r.left + '|' + r.top + '|' + r.width + '|' + r.height + '|' + explode + (lens ? '|' + mx + '|' + my : '') : '');
+    var skip = settled && !dy && sc !== 'dust' && key === lastKey;
+    lastKey = key;
+
+    if (!skip) for (i = 0; i < buckets.length; i++) buckets[i].length = 0;
+
     /* alvo de cada ponto na cena atual; ele se aproxima com inércia */
-    for (i = 0; i < N; i++) {
+    if (!skip) for (i = 0; i < N; i++) {
       var dust = i % 11 === 0 ? 2.2 : 0;
       if (sc === 'face') {
         tx = r.left + U[i] * r.width; ty = r.top + V[i] * r.height;
@@ -157,6 +168,7 @@ export function initSwarm() {
       if (S[i] > 0.35) buckets[col].push(i);
     }
 
+    settled = !moving;
     streamA += ((sc === 'stream' ? 1 : 0) - streamA) * Math.min(1, dt * 6);
     cv.setAttribute('data-scene', sc);
     /* nada mudou: não redesenha (poupa bateria com a página parada) */

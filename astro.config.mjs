@@ -15,8 +15,9 @@ if (!SITE_URL && process.argv.includes('build')) {
 export default defineConfig({
   site: SITE_URL || undefined,
   trailingSlash: 'ignore',
-  // O CSS fica num arquivo só, na ordem em que os componentes aparecem.
-  build: { inlineStylesheets: 'never' },
+  // O CSS (~8 KB comprimido) vai embutido no HTML, na ordem em que os
+  // componentes aparecem: a primeira pintura não espera nenhum arquivo extra.
+  build: { inlineStylesheets: 'always' },
   // Português na raiz (/), inglês em /en/. Ver src/i18n/index.ts.
   i18n: {
     locales: ['pt', 'en'],
