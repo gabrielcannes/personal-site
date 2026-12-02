@@ -37,9 +37,12 @@ const { id, who, big, text, volt = false, variant } = Astro.props;
 .datum{scroll-margin-top:var(--tabs)}
 .datum{display:flex;align-items:center;min-height:calc(100vh - var(--hud) - var(--tabs));min-height:calc(100svh - var(--hud) - var(--tabs));padding-block:2rem;border-top:1px solid var(--line)}
 .datum__in{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,55fr);grid-template-rows:1fr auto;grid-template-areas:"text grid" "foot grid";column-gap:5%;width:100%}
-.datum__text{grid-area:text;align-self:center}
+/* A coluna do texto é um container: o número grande se mede por ela (cqi).
+   28cqi garante que o rótulo mais largo da contagem ("3,9 bi", ~3,45em) caiba
+   na coluna sem invadir a grade, em qualquer largura de tela. */
+.datum__text{grid-area:text;align-self:center;container-type:inline-size}
 .datum__who{margin:0 0 1rem;font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(1.3rem,2.4vw,2.2rem)}
-.datum__big{margin:0;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(3.4rem,min(9.8vw,20vh),11rem);line-height:.92;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.datum__big{margin:0;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:min(clamp(3.4rem,min(9.8vw,20vh),11rem),28cqi);line-height:.92;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .datum p.datum__txt{margin:1.25rem 0 0;max-width:24ch;font-size:clamp(1.15rem,1.9vw,1.7rem);line-height:1.35;text-wrap:balance}
 .datum--volt .datum__who,.datum--volt .datum__big{color:var(--sc-accent)}
 .datum__grid{grid-area:grid;width:100%;height:calc(100vh - var(--hud) - var(--tabs) - 4rem);height:calc(100svh - var(--hud) - var(--tabs) - 4rem);min-height:20rem;max-height:46rem}
@@ -56,7 +59,7 @@ const { id, who, big, text, volt = false, variant } = Astro.props;
   .datum{display:block;min-height:calc(100svh - var(--hud) - var(--tabs) - var(--ticker));padding-block:1.25rem 1.25rem}
   .datum__in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"text" "grid" "foot";row-gap:1rem}
   .datum__who{margin-bottom:.4rem}
-  .datum__big{font-size:clamp(3rem,min(21vw,11.5svh),7rem)}
+  .datum__big{font-size:min(clamp(3rem,min(21vw,11.5svh),7rem),28cqi)}
   .datum p.datum__txt{margin-top:.6rem;max-width:32ch;font-size:1.05rem}
   .datum__grid{height:38svh;min-height:14rem}
   .legend__note{margin-bottom:.5rem;font-size:.82rem}
