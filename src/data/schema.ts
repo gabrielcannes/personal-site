@@ -60,3 +60,55 @@ export function structuredData(lang: Lang, siteUrl: URL | undefined) {
     ],
   };
 }
+
+/* JSON-LD das páginas do blog. O autor e o site apontam pros mesmos @id da
+   home (#person, #website): buscadores e IAs ligam cada post ao Gabriel. */
+const blogIds = (siteUrl: URL | undefined) => {
+  const abs = (path: string) => (siteUrl ? new URL(path, siteUrl).href : path);
+  const home = abs('/');
+  return { abs, website: `${home}#website`, person: `${home}#person`, blog: `${abs('/blog')}#blog` };
+};
+
+export function blogStructuredData(siteUrl: URL | undefined, posts: { path: string; title: string; pubDate: Date }[]) {
+  const id = blogIds(siteUrl);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': id.blog,
+    url: id.abs('/blog'),
+    name: `Blog · ${site.name}`,
+    inLanguage: 'pt-BR',
+    isPartOf: { '@id': id.website },
+    author: { '@id': id.person },
+    blogPost: posts.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.title,
+      url: id.abs(p.path),
+      datePublished: p.pubDate.toISOString(),
+    })),
+  };
+}
+
+export function postStructuredData(
+  siteUrl: URL | undefined,
+  post: { path: string; title: string; description: string; pubDate: Date; updatedDate?: Date; image: string },
+) {
+  const id = blogIds(siteUrl);
+  const url = id.abs(post.path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${url}#post`,
+    url,
+    mainEntityOfPage: url,
+    headline: post.title,
+    description: post.description,
+    inLanguage: 'pt-BR',
+    datePublished: post.pubDate.toISOString(),
+    dateModified: (post.updatedDate ?? post.pubDate).toISOString(),
+    image: id.abs(post.image),
+    author: { '@type': 'Person', '@id': id.person, name: site.name, url: id.abs('/') },
+    publisher: { '@id': id.person },
+    isPartOf: { '@id': id.blog },
+  };
+}

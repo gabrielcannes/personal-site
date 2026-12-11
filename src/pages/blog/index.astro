@@ -1,0 +1,48 @@
+---
+/* /blog: lista de posts, do mais novo pro mais antigo. */
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { getPosts, postPath, formatDate } from '../../lib/blog';
+import { blogStructuredData } from '../../data/schema';
+
+const posts = await getPosts();
+const schema = blogStructuredData(
+  Astro.site,
+  posts.map((p) => ({ path: postPath(p), title: p.data.title, pubDate: p.data.pubDate })),
+);
+---
+<BlogLayout
+  title="Blog · Gabriel Cannes"
+  description="Textos sobre SEO, AEO e como fazer o seu negócio aparecer no Google e nas respostas de IA."
+  path="/blog"
+  schema={schema}
+>
+  <p class="blog-kicker"><i aria-hidden="true"></i>Blog</p>
+  <h1 class="blog-index__title">SEO, AEO e o que mais faz um negócio ser encontrado.</h1>
+
+  {posts.length === 0 && <p class="blog-index__empty">Os primeiros textos estão a caminho.</p>}
+
+  <ol class="blog-list">
+    {posts.map((post) => (
+      <li>
+        <a href={postPath(post)}>
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+          {post.data.draft && <span class="blog-draft">rascunho</span>}
+          <h2>{post.data.title}</h2>
+          <p>{post.data.description}</p>
+        </a>
+      </li>
+    ))}
+  </ol>
+</BlogLayout>
+
+<style is:global>
+.blog-index__title{margin:1.2rem 0 0;font-size:clamp(2rem,4.6vw,3.2rem);font-weight:850;font-stretch:112%;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+.blog-index__empty{margin:3rem 0 0;color:var(--sc-ink-soft)}
+.blog-list{margin:clamp(3rem,8vh,5rem) 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.blog-list li{border-bottom:1px solid var(--line)}
+.blog-list a{display:block;padding:2rem 0;text-decoration:none}
+.blog-list time{font:400 .78rem/1 var(--mono);color:var(--sc-ink-soft)}
+.blog-list h2{margin:.8rem 0 0;font-size:clamp(1.35rem,2.4vw,1.7rem);font-weight:780;font-stretch:108%;line-height:1.2;text-wrap:balance;transition:color .16s}
+.blog-list p{margin:.6rem 0 0;line-height:1.55;color:var(--sc-ink-soft)}
+.blog-list a:hover h2{color:var(--sc-accent)}
+</style>

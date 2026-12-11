@@ -7,7 +7,14 @@
      noindex      página fora da busca (ex.: 404): sem canonical, hreflang,
                   dados estruturados nem detecção de idioma
      title        título próprio (padrão: o da página inicial no idioma)
-     description  idem                                                       */
+     description  idem
+     path         endereço desta página, ex. /blog/meu-post (padrão: a home
+                  do idioma). Vira canonical e og:url
+     translated   false = página só em português (blog): sem hreflang e sem
+                  o redirecionamento automático para /en/
+     ogType       website (padrão) ou article
+     ogImage      imagem de compartilhamento própria (padrão: a da home)
+     schema       JSON-LD próprio (padrão: o da home, ver data/schema.ts)  */
 import '../styles/scrollcraft.css';
 import '../styles/global.css';
 import { site, content } from '../data/site';
@@ -18,8 +25,13 @@ interface Props {
   noindex?: boolean;
   title?: string;
   description?: string;
+  path?: string;
+  translated?: boolean;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  schema?: object;
 }
-const { noindex = false, title, description } = Astro.props;
+const { noindex = false, title, description, path, translated = true, ogType = 'website', schema } = Astro.props;
 
 const lang = getLang(Astro.currentLocale);
 const t = content[lang];
@@ -29,8 +41,13 @@ const pageDescription = description ?? t.description;
 
 /* Endereços completos só existem com SITE_URL (astro.config.mjs). */
 const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : undefined);
-const canonical = noindex ? undefined : abs(meta.path);
-const ogImage = abs(t.ogImage) ?? t.ogImage;
+const canonical = noindex ? undefined : abs(path ?? meta.path);
+const customImage = Astro.props.ogImage;
+const ogImage = abs(customImage ?? t.ogImage) ?? customImage ?? t.ogImage;
+/* Páginas com título próprio (posts) compartilham com o próprio título. */
+const ogTitle = title ?? t.ogTitle;
+const ogDescription = description ?? t.ogDescription;
+const jsonLd = schema ?? structuredData(lang, Astro.site);
 
 /* Google Analytics 4: só no build de produção e com PUBLIC_GA_ID definido. */
 const gaId = import.meta.env.PROD ? import.meta.env.PUBLIC_GA_ID : undefined;
@@ -47,7 +64,7 @@ const gscVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
     na página pedida, pra cada idioma ser indexado no seu endereço.
     Antes de redirecionar, guarda de onde a pessoa veio (sessionStorage
     "langRedirect") pro analytics não perder a origem da visita. */}
-{lang === 'pt' && !noindex && (
+{lang === 'pt' && !noindex && translated && (
   <script is:inline>(function(){try{
 var saved=localStorage.getItem('lang');
 var go=function(){window.__redirecting=1;try{sessionStorage.setItem('langRedirect',JSON.stringify({ref:document.referrer,auto:!saved}))}catch(e){}location.replace('/en/'+location.search+location.hash)};
@@ -65,28 +82,32 @@ if(!ptZone&&!/^pt\b/i.test(first))go();
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}>
 {canonical && <link rel="canonical" href={canonical}>}
 {/* hreflang: diz ao Google que / e /en/ são a mesma página em dois idiomas. */}
-{!noindex && Astro.site && langs.map((l) => <link rel="alternate" hreflang={langMeta[l].html} href={abs(langMeta[l].path)}>)}
-{!noindex && Astro.site && <link rel="alternate" hreflang="x-default" href={abs('/')}>}
+{!noindex && translated && Astro.site && langs.map((l) => <link rel="alternate" hreflang={langMeta[l].html} href={abs(langMeta[l].path)}>)}
+{!noindex && translated && Astro.site && <link rel="alternate" hreflang="x-default" href={abs('/')}>}
 {gscVerification && <meta name="google-site-verification" content={gscVerification}>}
 
 {/* Compartilhamento: WhatsApp, LinkedIn, Facebook (Open Graph) e X (Twitter). */}
-<meta property="og:type" content="website">
+<meta property="og:type" content={ogType}>
 <meta property="og:site_name" content={site.name}>
 <meta property="og:locale" content={meta.og}>
-{langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={langMeta[l].og}>)}
+{translated && langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={langMeta[l].og}>)}
 {canonical && <meta property="og:url" content={canonical}>}
-<meta property="og:title" content={t.ogTitle}>
-<meta property="og:description" content={t.ogDescription}>
+<meta property="og:title" content={ogTitle}>
+<meta property="og:description" content={ogDescription}>
 <meta property="og:image" content={ogImage}>
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content={t.ogImageAlt}>
+{!customImage && (
+  <Fragment>
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content={t.ogImageAlt}>
+  </Fragment>
+)}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content={t.ogTitle}>
-<meta name="twitter:description" content={t.ogDescription}>
+<meta name="twitter:title" content={ogTitle}>
+<meta name="twitter:description" content={ogDescription}>
 <meta name="twitter:image" content={ogImage}>
-<meta name="twitter:image:alt" content={t.ogImageAlt}>
+{!customImage && <meta name="twitter:image:alt" content={t.ogImageAlt}>}
 
 {/* Ícones: aba, Google (favicon.ico/svg), iPhone e Android (manifest). */}
 <meta name="theme-color" content={site.themeColor}>
@@ -97,7 +118,7 @@ if(!ptZone&&!/^pt\b/i.test(first))go();
 <link rel="manifest" href="/site.webmanifest">
 
 <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-{!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData(lang, Astro.site))} />}
+{!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
 
 {/* Google Analytics 4. Se a página veio de um redirecionamento de idioma,
     devolve ao GA a origem real (page_referrer) e registra o evento. Os eventos

@@ -36,11 +36,12 @@ const pt = {
     knowsAbout: ['AEO', 'SEO', 'Criação de sites', 'Inteligência artificial', 'Chatbots', 'Automação'],
   },
 
-  /* Âncoras do menu do topo. */
+  /* Menu do topo: âncoras da home (#…) ou páginas (/blog). */
   nav: [
     { href: '#numeros', label: 'Números' },
     { href: '#servicos', label: 'Serviços' },
     { href: '#sobre', label: 'Sobre' },
+    { href: '/blog', label: 'Blog' },
   ],
 
   /* Faixa de credenciais logo abaixo da abertura. */
@@ -83,7 +84,10 @@ const pt = {
       title: 'Ajustes',
       text: 'Corrijo o que estiver atrapalhando, do conteúdo à parte técnica. Como sou dev, não entrego só um relatório: eu implemento.',
     },
-    { title: 'Medição', text: 'Repito as mesmas perguntas e comparamos o que mudou.' },
+    {
+      title: 'Acompanhamento',
+      text: 'Acompanho a posição do seu negócio no Google e testo as mesmas perguntas nas IAs, pra ver o que mudou.',
+    },
   ],
 
   /* Lista da direita na seção "Quem faz". */
@@ -166,7 +170,10 @@ const en: typeof pt = {
       title: 'Fixes',
       text: 'I fix whatever is getting in the way, from content to the technical side. I’m a developer, so you don’t just get a report: I implement it.',
     },
-    { title: 'Measurement', text: 'I ask the same questions again and we compare what changed.' },
+    {
+      title: 'Tracking',
+      text: 'I track where your business ranks on Google and run the same questions through AI tools, to see what changed.',
+    },
   ],
 
   spec: [
