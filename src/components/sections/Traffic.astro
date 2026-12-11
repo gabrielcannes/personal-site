@@ -2,8 +2,8 @@
 /* 4. O tráfego. Contadores ao vivo ([data-live], scripts/live-counter.js) e
    faixas por onde passam quadradinhos de mil visitas (#laneG / #laneC,
    desenhadas no canvas do enxame em scripts/swarm.js). */
-import CtaBlock from '../CtaBlock.astro';
 import { getLang } from '../../i18n';
+import CtaBlock from '../CtaBlock.astro';
 
 const lang = getLang(Astro.currentLocale);
 const copy = {
@@ -17,7 +17,7 @@ const copy = {
     liveG: 'visitas no Google e', liveC: 'no ChatGPT desde que você chegou.',
     missTitle: 'Quem não acha você, fecha com outro.',
     missText: 'Enquanto o contador sobe, tem gente procurando o que você vende e escolhendo quem aparece primeiro. Se não é você, é o seu concorrente. Eu descubro em que ponto seu negócio fica de fora do Google e das IAs, e conserto.',
-    cta: 'Quero parar de perder cliente', hint: 'Vai direto pro WhatsApp. A mensagem já vai escrita.',
+    cta: 'Quero parar de perder cliente',
   },
   en: {
     rates: { g: ['33k', '88.4B'], c: ['2.3k', '6B'] },
