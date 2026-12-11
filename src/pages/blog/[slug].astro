@@ -1,0 +1,83 @@
+---
+/* /blog/<slug>: um post. O <slug> é o nome do arquivo .md em src/content/blog. */
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { getPosts, postPath, formatDate, type Post } from '../../lib/blog';
+import { postStructuredData } from '../../data/schema';
+import { content } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { title, description, pubDate, updatedDate, cover, coverAlt, draft } = post.data;
+const { Content } = await render(post);
+const path = postPath(post);
+
+/* Capa vira também a imagem de compartilhamento (jpg 1200px, que todo app aceita). */
+const ogImage = cover ? (await getImage({ src: cover, width: 1200, format: 'jpg' })).src : undefined;
+const schema = postStructuredData(Astro.site, {
+  path, title, description, pubDate, updatedDate, image: ogImage ?? content.pt.ogImage,
+});
+const updated = updatedDate && updatedDate.getTime() !== pubDate.getTime() ? updatedDate : undefined;
+---
+<BlogLayout title={`${title} · Gabriel Cannes`} description={description} path={path} ogType="article" ogImage={ogImage} schema={schema}>
+  <article class="post">
+    <p class="blog-kicker"><a href="/blog"><i aria-hidden="true"></i>Blog</a></p>
+    <h1 class="post__title">{title}</h1>
+    <p class="post__meta">
+      <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+      {updated && <span> · atualizado em <time datetime={updated.toISOString()}>{formatDate(updated)}</time></span>}
+      {draft && <span class="blog-draft">rascunho</span>}
+    </p>
+    {cover && <Image class="post__cover" src={cover} alt={coverAlt ?? ''} widths={[720, 1080, 1440]} sizes="(max-width: 46rem) 100vw, 46rem" loading="eager" fetchpriority="high" />}
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  <aside class="post__cta">
+    <h2>Quer saber como o seu negócio aparece no Google e nas IAs?</h2>
+    <p>Eu faço as perguntas que seu cliente faria e mostro onde você aparece e onde não.</p>
+    <CtaBlock location="blog_post" label="Pedir diagnóstico no WhatsApp" />
+  </aside>
+</BlogLayout>
+
+<style is:global>
+.post__title{margin:1.2rem 0 0;font-size:clamp(2rem,5vw,3.3rem);font-weight:850;font-stretch:110%;line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+.post__meta{margin:1.2rem 0 0;font:400 .8rem/1.5 var(--mono);color:var(--sc-ink-soft)}
+.post__meta .blog-draft{vertical-align:.1em}
+.post__cover{display:block;width:100%;height:auto;margin-top:2.5rem}
+
+/* texto do post (o Markdown vira estes elementos) */
+.prose{margin-top:2.5rem;font-size:clamp(1.05rem,1.2vw,1.15rem);line-height:1.75}
+.prose > *{margin:0}
+.prose > * + *{margin-top:1.35em}
+.prose h2{margin-top:2.4em;font-size:clamp(1.45rem,2.4vw,1.8rem);font-weight:800;font-stretch:108%;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.prose h3{margin-top:2em;font-size:1.2rem;font-weight:750;line-height:1.3}
+.prose h2 + *,.prose h3 + *{margin-top:.8em}
+.prose a{color:var(--sc-ink);text-decoration-color:var(--sc-accent);text-decoration-thickness:2px;text-underline-offset:.2em}
+.prose a:hover{color:var(--sc-accent)}
+.prose strong{font-weight:700;color:#fff}
+.prose ul,.prose ol{padding-left:1.3em}
+.prose li + li{margin-top:.5em}
+.prose li::marker{color:var(--sc-accent)}
+.prose blockquote{padding-left:1.2rem;border-left:3px solid var(--sc-accent);color:var(--sc-ink-soft);font-style:italic}
+.prose img{display:block;width:100%;height:auto}
+.prose code{font-family:var(--mono);font-size:.88em;padding:.1em .35em;background:var(--sc-surface)}
+.prose pre{padding:1.1rem 1.2rem;overflow-x:auto;background:var(--sc-surface)!important;font-size:.88rem;line-height:1.6}
+.prose pre code{padding:0;background:none}
+.prose hr{border:0;border-top:1px solid var(--line);margin-block:2.5em}
+.prose table{width:100%;border-collapse:collapse;font-size:.95em}
+.prose th,.prose td{padding:.6rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+
+.post__cta{margin-top:clamp(4rem,10vh,6rem);padding:clamp(1.75rem,4vw,2.5rem);background:var(--sc-surface);border-left:4px solid var(--sc-accent)}
+.post__cta h2{margin:0;font-size:clamp(1.3rem,2.4vw,1.65rem);font-weight:800;font-stretch:108%;line-height:1.2;text-wrap:balance}
+.post__cta > p{margin:.8rem 0 0;line-height:1.55;color:var(--sc-ink-soft)}
+.post__cta .cta{margin-top:1.5rem}
+</style>

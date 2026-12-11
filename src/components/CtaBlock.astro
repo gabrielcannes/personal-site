@@ -1,11 +1,11 @@
 ---
-/* Chamada final: botão grande do WhatsApp com uma dica embaixo.
+/* Chamada final: botão grande do WhatsApp, com uma dica opcional embaixo.
    Usado no fim da seção de tráfego e na última tela. */
 import WhatsAppButton from './WhatsAppButton.astro';
 
 interface Props {
   label: string;
-  hint: string;
+  hint?: string;
   /* pro analytics: onde fica esta chamada */
   location: string;
 }
@@ -13,7 +13,7 @@ const { label, hint, location } = Astro.props;
 ---
 <div class="cta">
   <WhatsAppButton size="lg" location={location}>{label}</WhatsAppButton>
-  <p class="hint">{hint}</p>
+  {hint && <p class="hint">{hint}</p>}
 </div>
 
 <style is:global>

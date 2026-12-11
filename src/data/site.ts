@@ -36,11 +36,12 @@ const pt = {
     knowsAbout: ['AEO', 'SEO', 'Criação de sites', 'Inteligência artificial', 'Chatbots', 'Automação'],
   },
 
-  /* Âncoras do menu do topo. */
+  /* Menu do topo: âncoras da home (#…) ou páginas (/blog). */
   nav: [
     { href: '#numeros', label: 'Números' },
     { href: '#servicos', label: 'Serviços' },
     { href: '#sobre', label: 'Sobre' },
+    { href: '/blog', label: 'Blog' },
   ],
 
   /* Faixa de credenciais logo abaixo da abertura. */

@@ -11,12 +11,12 @@ const copy = {
   pt: {
     title: 'Entre bilhões de perguntas, seu negócio aparece?',
     before: 'Desde que você abriu esta página, o Google recebeu cerca de', after: 'visitas. Quantas podiam ter sido suas?',
-    cta: 'Pedir diagnóstico no WhatsApp', hint: 'É só mandar. A mensagem já vai escrita.',
+    cta: 'Pedir diagnóstico no WhatsApp',
   },
   en: {
     title: 'Among billions of questions, does your business show up?',
     before: 'Since you opened this page, Google has had about', after: 'visits. How many could have been yours?',
-    cta: 'Request an audit on WhatsApp', hint: 'Just hit send. The message is already written.',
+    cta: 'Request an audit on WhatsApp',
   },
 }[lang];
 ---
@@ -25,7 +25,7 @@ const copy = {
     <div class="one" id="one" aria-hidden="true"></div>
     <h2 class="disp">{copy.title}</h2>
     <p class="end__live">{copy.before} <b data-live="g">0</b> {copy.after}</p>
-    <CtaBlock location="final" label={copy.cta} hint={copy.hint} />
+    <CtaBlock location="final" label={copy.cta} />
     <footer class="foot">
       <span>{footer}</span>
       <a href={links.linkedin} target="_blank" rel="noopener me" data-track="linkedin_click" data-track-cta_location="footer">LinkedIn</a>
